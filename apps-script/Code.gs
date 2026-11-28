@@ -41,7 +41,7 @@ function doPost(e) {
       if (!r) out = { ok: true, status: 'unknown' };
       else { sh.getRange(r, 5).setValue(now_()); const row = sh.getRange(r, 1, 1, 3).getValues()[0]; out = { ok: true, status: String(row[2]), name: String(row[1]) }; }
     } else {
-      if (String(q.password) !== ADMIN_PASSWORD) { Utilities.sleep(800); return json_({ ok: false, error: 'bad-password' }); }
+      if (String(q.password).trim() !== String(ADMIN_PASSWORD).trim()) { Utilities.sleep(800); return json_({ ok: false, error: 'bad-password' }); }
       if (a === 'adminLogin') out = { ok: true };
       else if (a === 'list') out = { ok: true, devices: all_() };
       else if (a === 'upsert') {
