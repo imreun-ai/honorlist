@@ -559,8 +559,8 @@ const kidSvg = (girl) => girl
 const medalSvg = (n, col) => `<svg class="medal" viewBox="0 0 44 56"><path d="M8 0H20L24 26H12Z" fill="${col}"/><path d="M36 0H24L20 26H32Z" fill="${col}" opacity=".75"/><circle cx="22" cy="34" r="17" fill="#fff" stroke="${col}" stroke-width="4"/><text x="22" y="42" text-anchor="middle" font-family="Moul,Battambang,serif" font-size="20" fill="${col}">${kn(n)}</text></svg>`;
 const initials = name => name.trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0] || '').join('');
 
-function slotHtml(tpl, r, list) {
-  const col = RANKCOL[r], big = r === 1 ? ' big' : '', nm = list.length;
+function slotHtml(tpl, r, list, isBig) {
+  const col = RANKCOL[r], big = isBig ? ' big' : '';
   if (tpl === 't1') return `<div class="slot1${big}"><div class="wr">${r === 1 ? crown : ''}${wreathSvg()}<div class="num" style="color:${col}">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`;
   if (tpl === 't2') return `<div class="slot2${big}">${medalSvg(r, col)}<div class="cloud"><span class="kid g">${kidSvg(true)}</span><span class="kid b">${kidSvg(false)}</span>${nameHtml(list, 25) || '&nbsp;'}</div></div>`;
   if (tpl === 't3') { const s = list[0]; return `<div class="slot3"><div class="fr"><div class="in2">${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div><div class="md">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`; }
@@ -568,7 +568,16 @@ function slotHtml(tpl, r, list) {
 }
 function sheetHtml(cls, tpl, dateIso) {
   const st = S.settings, di = KhCal.info(dateIso || st.date);
-  const slots = [1, 2, 3, 4, 5].map(r => slotHtml(tpl, r, namesForRank(cls, r)));
+  const p = period();
+  let entries = cls ? S.students.filter(x => x.classId === cls.id && x.ranks && x.ranks[p] >= 1 && x.ranks[p] <= 5).map(x => ({ r: x.ranks[p], s: x })).sort((a, b) => a.r - b.r || a.s.name.localeCompare(b.s.name)) : [];
+  if (!entries.length) entries = [1, 2, 3, 4, 5].map(r => ({ r, s: null }));
+  const ones = entries.filter(e => e.r === 1).length;
+  const one = e => slotHtml(tpl, e.r, e.s ? [e.s] : [], ones === 1 && e.r === 1);
+  const rest = entries.slice(), rows = [];
+  if (ones === 1) rows.push([one(rest.shift())]);
+  while (rest.length) rows.push(rest.splice(0, 2).map(one));
+  const zk = Math.min(1, 3.1 / rows.length).toFixed(2);
+  const bodyHtml = rows.map(r => `<div class="prow" style="zoom:${zk}">${r.join('')}</div>`).join('');
   const corners = ['tl', 'tr', 'bl', 'br'].map(c => `<svg class="corner ${c}"><use href="#corner"/></svg>`).join('');
   const deco = (tpl === 't2') ? `<div class="frame"></div>` + corners : (tpl === 't3') ? `<div class="frame thin"></div>` + corners : corners + `<div class="bar h t"></div><div class="bar h b"></div><div class="bar v l"></div><div class="bar v r"></div>`;
   const title = (tpl === 't2' || tpl === 't3') ? `<div class="title moul rainbow">${Array.from('តារាងកិត្តិយស').length ? ['តារា','ង','កិ','ត្តិ','យ','ស'].map(x => `<span>${x}</span>`).join('') : ''}</div>` : `<div class="title moul">តារាងកិត្តិយស</div>`;
@@ -579,7 +588,7 @@ function sheetHtml(cls, tpl, dateIso) {
    <div class="org">${esc(st.dept)}<br>${esc(st.office)}<br>${esc(st.school)}</div>
    ${title}
    <div class="sub moul">${esc(periodTitle(st.period))}${cls ? `<span class="cls">ថ្នាក់ទី៖ ${esc(cls.name)}</span>` : ''}</div>
-   <div class="body"><div class="prow">${slots[0]}</div><div class="prow">${slots[1]}${slots[2]}</div><div class="prow">${slots[3]}${slots[4]}</div></div>
+   <div class="body">${bodyHtml}</div>
    <div class="foot">
     <div class="col"><div>${esc(di.lunarLine)}</div><div>ធ្វើនៅ ${place} ${esc(di.solarText)}</div><div class="role">នាយកសាលា</div><div class="sig"></div><div class="nm">${esc(st.director)}</div></div>
     <div class="col"><div>${esc(di.lunarLine)}</div><div>ធ្វើនៅ ${place} ${esc(di.solarText)}</div><div class="role">គ្រូបន្ទុកថ្នាក់</div><div class="sig"></div><div class="nm">${esc(cls ? cls.teacher : '')}</div></div>
