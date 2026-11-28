@@ -165,6 +165,11 @@ table.t input,table.t select{padding:5px 8px}
  <!-- SETTINGS -->
  <section class="panel on" id="p-settings">
   <div class="card">
+   <h2>ជ្រើសខែ / រយៈពេលតារាងកិត្តិយស</h2>
+   <label class="f" style="max-width:320px"><select id="s-period"></select></label>
+   <p class="hint">មករា … ធ្នូ, ប្រឡងឆមាសទី១, ប្រឡងឆមាសទី២, ប្រចាំឆមាសទី១, ប្រចាំឆមាសទី២, ប្រចាំឆ្នាំ</p>
+  </div>
+  <div class="card">
    <h2>ព័ត៌មានស្ថាប័ន</h2>
    <div class="grid">
     <label class="f">ឈ្មោះមន្ទីរ<input id="s-dept"></label>
@@ -180,15 +185,14 @@ table.t input,table.t select{padding:5px 8px}
   <div class="card">
    <h2>បង្កើតថ្នាក់ច្រើនក្នុងពេលតែមួយ</h2>
    <div class="hint">ជ្រើសកម្រិតថ្នាក់ និងក្រុម រួចចុចបង្កើត (ឧ. 7A, 7B ... 12F)។ ថ្នាក់ដែលមានរួចហើយនឹងមិនត្រូវបង្កើតស្ទួនទេ។</div>
-   <div class="row" style="margin:8px 0"><b>ថ្នាក់ទី៖</b><span id="genGrades" class="row"></span></div>
-   <div class="row" style="margin:8px 0"><b>ក្រុម៖</b><span id="genSecs" class="row"></span>
+   <div class="row" style="margin:8px 0"><b>១. ជ្រើសកម្រិតថ្នាក់៖</b><select id="genGrade" class="in" style="width:120px"></select></div>
+   <div class="row" style="margin:8px 0"><b>២. ជ្រើសក្រុម (ធីក)៖</b><span id="genSecs" class="row"></span>
     <input id="genNew" class="in" style="width:70px" maxlength="3" placeholder="+ G"><button class="btn alt sm" id="genAddSec">បន្ថែមក្រុម</button></div>
-   <button class="btn" id="genGo">បង្កើតថ្នាក់</button> <span class="msg" id="genMsg"></span>
+   <div class="row" style="margin:8px 0"><button class="btn" id="genGo">៣. បង្កើតថ្នាក់</button> <button class="btn alt sm" id="genAll">ធីកទាំងអស់</button></div> <span class="msg" id="genMsg"></span>
   </div>
   <div class="card">
    <h2>កាលបរិច្ឆេទ</h2>
    <label class="f" style="max-width:260px">ជ្រើសថ្ងៃ ខែ ឆ្នាំ (សុរិយគតិ)<input type="date" id="s-date"></label>
-   <label class="f" style="max-width:260px;margin-top:10px">ជ្រើសរយៈពេលតារាងកិត្តិយស<select id="s-period"></select></label>
    <div class="datebox" id="dateBox"></div>
    <p class="hint">ចន្ទគតិ (ថ្ងៃកើត/រោច ខែ ឆ្នាំ ស័ក ព.ស.) ត្រូវបានគណនាស្វ័យប្រវត្តិ។ ចំណាត់ថ្នាក់សិស្សរក្សាទុកតាមខែនៃកាលបរិច្ឆេទនេះ។</p>
   </div>
@@ -437,12 +441,13 @@ function renderSettings() {
 $('#s-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; renderDateBox(); save(); });
 $('#s-period').addEventListener('change', e => { S.settings.period = e.target.value; renderDateBox(); save(); });
 function renderGen() {
-  $('#genGrades').innerHTML = [7,8,9,10,11,12].map(g => `<label><input type="checkbox" class="gg" value="${g}"> ${g}</label>`).join(' ');
-  $('#genSecs').innerHTML = S.settings.sections.map(x => `<label><input type="checkbox" class="gs" value="${esc(x)}" checked> ${esc(x)}</label>`).join(' ');
+  const gv = $('#genGrade').value; $('#genGrade').innerHTML = [7,8,9,10,11,12].map(g => `<option value="${g}">ថ្នាក់ទី ${g}</option>`).join(''); if (gv) $('#genGrade').value = gv;
+  $('#genSecs').innerHTML = S.settings.sections.map(x => `<label><input type="checkbox" class="gs" value="${esc(x)}"> ${esc(x)}</label>`).join(' ');
 }
-$('#genAddSec').addEventListener('click', () => { const v = $('#genNew').value.trim().toUpperCase(); if (v && !S.settings.sections.includes(v)) { S.settings.sections.push(v); save(); renderGen(); } $('#genNew').value = ''; });
+$('#genAll').addEventListener('click', () => $$('.gs').forEach(e => e.checked = true));
+$('#genAddSec').addEventListener('click', () => { const v = $('#genNew').value.trim().toUpperCase(); if (v && !S.settings.sections.includes(v)) { S.settings.sections.push(v); save(); const on = $$('.gs:checked').map(e => e.value); renderGen(); $$('.gs').forEach(e => e.checked = on.includes(e.value) || e.value === v); } $('#genNew').value = ''; });
 $('#genGo').addEventListener('click', () => {
-  const gs = $$('.gg:checked').map(e => e.value), ss = $$('.gs:checked').map(e => e.value); let n = 0;
+  const gs = [$('#genGrade').value], ss = $$('.gs:checked').map(e => e.value); let n = 0;
   gs.forEach(g => ss.forEach(x => { const name = g + x; if (!S.classes.some(c => c.name === name)) { S.classes.push({ id: uid(), name, teacher: '' }); n++; } }));
   S.classes.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   if (!S.currentClass && S.classes.length) S.currentClass = S.classes[0].id;
