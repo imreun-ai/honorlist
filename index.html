@@ -178,8 +178,17 @@ table.t input,table.t select{padding:5px 8px}
    <div class="row" style="margin-top:10px"><img id="logoPrev" class="logo-prev" alt="" hidden><button class="btn red sm" id="logoDel" hidden>លុបឡូហ្គោ</button></div>
   </div>
   <div class="card">
+   <h2>បង្កើតថ្នាក់ច្រើនក្នុងពេលតែមួយ</h2>
+   <div class="hint">ជ្រើសកម្រិតថ្នាក់ និងក្រុម រួចចុចបង្កើត (ឧ. 7A, 7B ... 12F)។ ថ្នាក់ដែលមានរួចហើយនឹងមិនត្រូវបង្កើតស្ទួនទេ។</div>
+   <div class="row" style="margin:8px 0"><b>ថ្នាក់ទី៖</b><span id="genGrades" class="row"></span></div>
+   <div class="row" style="margin:8px 0"><b>ក្រុម៖</b><span id="genSecs" class="row"></span>
+    <input id="genNew" class="in" style="width:70px" maxlength="3" placeholder="+ G"><button class="btn alt sm" id="genAddSec">បន្ថែមក្រុម</button></div>
+   <button class="btn" id="genGo">បង្កើតថ្នាក់</button> <span class="msg" id="genMsg"></span>
+  </div>
+  <div class="card">
    <h2>កាលបរិច្ឆេទ</h2>
    <label class="f" style="max-width:260px">ជ្រើសថ្ងៃ ខែ ឆ្នាំ (សុរិយគតិ)<input type="date" id="s-date"></label>
+   <label class="f" style="max-width:260px;margin-top:10px">ជ្រើសរយៈពេលតារាងកិត្តិយស<select id="s-period"></select></label>
    <div class="datebox" id="dateBox"></div>
    <p class="hint">ចន្ទគតិ (ថ្ងៃកើត/រោច ខែ ឆ្នាំ ស័ក ព.ស.) ត្រូវបានគណនាស្វ័យប្រវត្តិ។ ចំណាត់ថ្នាក់សិស្សរក្សាទុកតាមខែនៃកាលបរិច្ឆេទនេះ។</p>
   </div>
@@ -214,7 +223,7 @@ table.t input,table.t select{padding:5px 8px}
      <textarea id="bulk" class="in" rows="4" placeholder="មួយបន្ទាត់ក្នុងមួយសិស្ស៖ ឈ្មោះ, ភេទ(ប្រុស/ស្រី), ចំណាត់ថ្នាក់&#10;សាន់ អាស្មាក់, ប្រុស, 1"></textarea>
      <button class="btn alt sm" id="bulkAdd" style="margin-top:6px">បន្ថែមទាំងអស់</button></details></div>
    <div style="overflow:auto;margin-top:14px">
-    <table class="t"><thead><tr><th>#</th><th>រូប</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ចំណាត់ថ្នាក់ <span class="periodLbl"></span></th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
+    <table class="t"><thead><tr><th>#</th><th>រូប</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ថ្នាក់</th><th>ចំណាត់ថ្នាក់ <span class="periodLbl"></span></th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
    </div>
    <p class="hint" id="stuEmpty" hidden>មិនទាន់មានសិស្សក្នុងថ្នាក់នេះ។</p>
   </div>
@@ -226,6 +235,7 @@ table.t input,table.t select{padding:5px 8px}
    <h2>ជ្រើសថ្នាក់ និងគំរូ</h2>
    <div class="grid" style="margin-bottom:12px">
     <label class="f">ថ្នាក់ដែលត្រូវព្រីន<select id="pr-class"></select></label>
+    <label class="f">រយៈពេល<select id="pr-period"></select></label>
     <label class="f">កាលបរិច្ឆេទ<input type="date" id="pr-date"></label>
    </div>
    <div class="tplgrid" id="tplGrid"></div>
@@ -367,7 +377,7 @@ const Store = (() => {
 
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const defaults = () => ({
-  settings: { dept: 'មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តពោធិ៍សាត់', office: 'ការិយាល័យអប់រំ យុវជន និងកីឡា នៃរដ្ឋបាលស្រុកកណ្តៀង', school: 'វិទ្យាល័យ ហ៊ុន សែន កណ្តៀង', place: 'ខេត្តពោធិ៍សាត់', director: '', logo: '', date: today(), template: 't1' },
+  settings: { dept: 'មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តពោធិ៍សាត់', office: 'ការិយាល័យអប់រំ យុវជន និងកីឡា នៃរដ្ឋបាលស្រុកកណ្តៀង', school: 'វិទ្យាល័យ ហ៊ុន សែន កណ្តៀង', place: 'ខេត្តពោធិ៍សាត់', director: '', logo: '', date: today(), template: 't1', period: 'm' + (new Date().getMonth() + 1), sections: ['A','B','C','D','E','F'] },
   classes: [], students: [], currentClass: null,
   github: { owner: '', repo: '', branch: 'main', path: 'honor-roll-backup.json', token: '' }
 });
@@ -378,7 +388,11 @@ function save() {
   $('#saved').textContent = 'កំពុងរក្សាទុក...';
   saveTimer = setTimeout(async () => { await Store.set('state', S); $('#saved').textContent = '✓ បានរក្សាទុកក្នុងម៉ាស៊ីន'; }, 350);
 }
-const period = () => (S.settings.date || today()).slice(0, 7);
+const PERIODS = [...['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'].map((n, i) => ['m' + (i + 1), n]), ['e1','ប្រឡងឆមាសទី១'], ['e2','ប្រឡងឆមាសទី២'], ['s1','ប្រចាំឆមាសទី១'], ['s2','ប្រចាំឆមាសទី២'], ['y','ប្រចាំឆ្នាំ']];
+const periodName = id => (PERIODS.find(p => p[0] === id) || PERIODS[0])[1];
+const periodTitle = id => id[0] === 'm' ? 'ប្រចាំខែ ' + periodName(id) : periodName(id);
+const period = () => (S.settings.date || today()).slice(0, 4) + '-' + (S.settings.period || 'm1');
+const periodOpts = sel => PERIODS.map(p => `<option value="${p[0]}" ${p[0] === sel ? 'selected' : ''}>${p[0][0] === 'm' ? 'ខែ' : ''}${p[1]}</option>`).join('');
 const curClass = () => S.classes.find(c => c.id === S.currentClass) || null;
 
 /* ================= image resize ================= */
@@ -410,16 +424,30 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('button')
 function renderDateBox() {
   const i = KhCal.info(S.settings.date || today());
   $('#dateBox').innerHTML = `<div><b>ចន្ទគតិ៖</b> ${esc(i.lunarLine)}</div><div><b>សុរិយគតិ៖</b> ${esc(S.settings.place)} ${esc(i.solarText)}</div>`;
-  $$('.periodLbl').forEach(e => e.textContent = 'ខែ' + i.monthName + ' ' + kn(S.settings.date.slice(0, 4)));
+  $$('.periodLbl').forEach(e => e.textContent = periodTitle(S.settings.period) + ' ' + kn(S.settings.date.slice(0, 4)));
+  $('#s-period').innerHTML = periodOpts(S.settings.period); if ($('#pr-period')) $('#pr-period').innerHTML = periodOpts(S.settings.period);
 }
 function renderSettings() {
   const s = S.settings;
   $('#s-dept').value = s.dept; $('#s-office').value = s.office; $('#s-school').value = s.school; $('#s-place').value = s.place; $('#s-director').value = s.director; $('#s-date').value = s.date;
   $('#logoPrev').hidden = $('#logoDel').hidden = !s.logo; if (s.logo) $('#logoPrev').src = s.logo;
-  renderDateBox();
+  renderGen(); renderDateBox();
 }
 [['dept'],['office'],['school'],['place'],['director']].forEach(([k]) => $('#s-' + k).addEventListener('input', e => { S.settings[k] = e.target.value; renderDateBox(); save(); }));
 $('#s-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; renderDateBox(); save(); });
+$('#s-period').addEventListener('change', e => { S.settings.period = e.target.value; renderDateBox(); save(); });
+function renderGen() {
+  $('#genGrades').innerHTML = [7,8,9,10,11,12].map(g => `<label><input type="checkbox" class="gg" value="${g}"> ${g}</label>`).join(' ');
+  $('#genSecs').innerHTML = S.settings.sections.map(x => `<label><input type="checkbox" class="gs" value="${esc(x)}" checked> ${esc(x)}</label>`).join(' ');
+}
+$('#genAddSec').addEventListener('click', () => { const v = $('#genNew').value.trim().toUpperCase(); if (v && !S.settings.sections.includes(v)) { S.settings.sections.push(v); save(); renderGen(); } $('#genNew').value = ''; });
+$('#genGo').addEventListener('click', () => {
+  const gs = $$('.gg:checked').map(e => e.value), ss = $$('.gs:checked').map(e => e.value); let n = 0;
+  gs.forEach(g => ss.forEach(x => { const name = g + x; if (!S.classes.some(c => c.name === name)) { S.classes.push({ id: uid(), name, teacher: '' }); n++; } }));
+  S.classes.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  if (!S.currentClass && S.classes.length) S.currentClass = S.classes[0].id;
+  save(); $('#genMsg').className = 'msg ok'; $('#genMsg').textContent = n ? `✓ បានបង្កើត ${n} ថ្នាក់` : 'មិនមានថ្នាក់ថ្មីទេ (មានរួចហើយ ឬមិនបានជ្រើស)';
+});
 $('#s-logo').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; S.settings.logo = await resizeImage(f, 400, 'image/png'); e.target.value = ''; renderSettings(); save(); });
 $('#logoDel').addEventListener('click', () => { S.settings.logo = ''; renderSettings(); save(); });
 
@@ -437,6 +465,7 @@ function renderStudents() {
     <td>${s.photo ? `<img class="thumb" src="${s.photo}" data-act="photo" title="ប្តូររូប">` : `<div class="thumb empty" data-act="photo">+រូប</div>`}</td>
     <td><input class="in" data-f="name" value="${esc(s.name)}"></td>
     <td><select data-f="gender"><option ${s.gender === 'ប្រុស' ? 'selected' : ''}>ប្រុស</option><option ${s.gender === 'ស្រី' ? 'selected' : ''}>ស្រី</option></select></td>
+    <td><select data-f="classId">${S.classes.map(k => `<option value="${k.id}" ${k.id === s.classId ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></td>
     <td><input class="in" style="width:90px" type="number" min="1" data-f="rank" value="${s.ranks && s.ranks[p] ? s.ranks[p] : ''}"></td>
     <td><button class="btn red sm" data-act="del">លុប</button></td></tr>`).join('');
   $('#stuEmpty').hidden = !c || list.length > 0;
@@ -480,7 +509,7 @@ $('#stuBody').addEventListener('input', e => {
   const s = S.students.find(x => x.id === tr.dataset.id); if (!s) return;
   if (f === 'rank') { s.ranks = s.ranks || {}; const v = parseInt(e.target.value, 10); if (v > 0) s.ranks[period()] = v; else delete s.ranks[period()]; }
   else s[f] = e.target.value;
-  save();
+  save(); if (f === 'classId') renderStudents();
 });
 $('#stuBody').addEventListener('click', e => {
   const tr = e.target.closest('tr'), a = e.target.dataset.act; if (!tr || !a) return;
@@ -544,7 +573,7 @@ function sheetHtml(cls, tpl, dateIso) {
    ${st.logo ? `<img class="logo" src="${st.logo}">` : ''}
    <div class="org">${esc(st.dept)}<br>${esc(st.office)}<br>${esc(st.school)}</div>
    ${title}
-   <div class="sub moul">ប្រចាំខែ ${esc(di.monthName)}${cls ? `<span class="cls">ថ្នាក់ទី៖ ${esc(cls.name)}</span>` : ''}</div>
+   <div class="sub moul">${esc(periodTitle(st.period))}${cls ? `<span class="cls">ថ្នាក់ទី៖ ${esc(cls.name)}</span>` : ''}</div>
    <div class="body"><div class="prow">${slots[0]}</div><div class="prow">${slots[1]}${slots[2]}</div><div class="prow">${slots[3]}${slots[4]}</div></div>
    <div class="foot">
     <div class="col"><div>${esc(di.lunarLine)}</div><div>ធ្វើនៅ ${place} ${esc(di.solarText)}</div><div class="role">នាយកសាលា</div><div class="sig"></div><div class="nm">${esc(st.director)}</div></div>
@@ -561,7 +590,7 @@ function renderPrint() {
   sel.innerHTML = (S.classes.length > 1 ? `<option value="__all">ថ្នាក់ទាំងអស់ (${kn(S.classes.length)})</option>` : '') + S.classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('') || '<option value="">(មិនទាន់មានថ្នាក់)</option>';
   sel.value = S.printClass || S.currentClass || (S.classes.length > 1 ? '__all' : (S.classes[0]?.id || ''));
   if (![...sel.options].some(o => o.value === sel.value)) sel.selectedIndex = 0;
-  $('#pr-date').value = S.settings.date;
+  $('#pr-date').value = S.settings.date; renderDateBox();
   drawPrint();
 }
 function selectedClasses() { const v = $('#pr-class').value; if (v === '__all') return S.classes; const c = S.classes.find(x => x.id === v); return c ? [c] : [null]; }
@@ -574,6 +603,7 @@ function drawPrint() {
 }
 $('#tplGrid').addEventListener('click', e => { const c = e.target.closest('.tplcard'); if (!c) return; S.settings.template = c.dataset.id; save(); drawPrint(); });
 $('#pr-class').addEventListener('change', e => { S.printClass = e.target.value; drawPrint(); });
+$('#pr-period').addEventListener('change', e => { S.settings.period = e.target.value; save(); renderDateBox(); drawPrint(); });
 $('#pr-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; save(); drawPrint(); });
 window.addEventListener('resize', () => { if ($('#p-print').classList.contains('on')) drawPrint(); });
 $('#doPrint').addEventListener('click', () => {
