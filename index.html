@@ -216,6 +216,7 @@ table.t input,table.t select{padding:5px 8px}
   </div>
   <div class="card">
    <h2>សិស្ស — <span id="stuTitle"></span></h2>
+   <div class="row" style="margin-bottom:10px"><b>បញ្ចូលចំណាត់ថ្នាក់សម្រាប់៖</b><select id="st-period" class="in" style="width:220px"></select><span class="hint">ឈ្មោះសិស្សបញ្ចូលតែម្តង ប្រើបានគ្រប់រយៈពេល — ប្តូរតែចំណាត់ថ្នាក់តាមរយៈពេល</span></div>
    <div class="grid">
     <label class="f">ឈ្មោះសិស្ស<input id="a-name"></label>
     <label class="f">ភេទ<select id="a-gender"><option>ប្រុស</option><option>ស្រី</option></select></label>
@@ -429,7 +430,7 @@ function renderDateBox() {
   const i = KhCal.info(S.settings.date || today());
   $('#dateBox').innerHTML = `<div><b>ចន្ទគតិ៖</b> ${esc(i.lunarLine)}</div><div><b>សុរិយគតិ៖</b> ${esc(S.settings.place)} ${esc(i.solarText)}</div>`;
   $$('.periodLbl').forEach(e => e.textContent = periodTitle(S.settings.period) + ' ' + kn(S.settings.date.slice(0, 4)));
-  $('#s-period').innerHTML = periodOpts(S.settings.period); if ($('#pr-period')) $('#pr-period').innerHTML = periodOpts(S.settings.period);
+  $('#s-period').innerHTML = periodOpts(S.settings.period); if ($('#pr-period')) $('#pr-period').innerHTML = periodOpts(S.settings.period); $('#st-period').innerHTML = periodOpts(S.settings.period);
 }
 function renderSettings() {
   const s = S.settings;
@@ -439,6 +440,7 @@ function renderSettings() {
 }
 [['dept'],['office'],['school'],['place'],['director']].forEach(([k]) => $('#s-' + k).addEventListener('input', e => { S.settings[k] = e.target.value; renderDateBox(); save(); }));
 $('#s-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; renderDateBox(); save(); });
+$('#st-period').addEventListener('change', e => { S.settings.period = e.target.value; save(); renderStudents(); });
 $('#s-period').addEventListener('change', e => { S.settings.period = e.target.value; renderDateBox(); save(); });
 function renderGen() {
   const gv = $('#genGrade').value; $('#genGrade').innerHTML = [7,8,9,10,11,12].map(g => `<option value="${g}">ថ្នាក់ទី ${g}</option>`).join(''); if (gv) $('#genGrade').value = gv;
