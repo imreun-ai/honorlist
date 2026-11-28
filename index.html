@@ -665,7 +665,7 @@ $('#g-pull').addEventListener('click', async () => {
 (async () => {
   await Store.open();
   const st = await Store.get('state');
-  if (st) { const d = defaults(); S = Object.assign(d, st); S.settings = Object.assign(d.settings, st.settings || {}); S.github = Object.assign(d.github, st.github || {}); }
+  if (st) { const d = defaults(); S = Object.assign({}, d, st); S.settings = Object.assign({}, d.settings, st.settings || {}); S.github = Object.assign({}, d.github, st.github || {}); if (!Array.isArray(S.settings.sections)) S.settings.sections = d.settings.sections; S.classes = S.classes || []; S.students = S.students || []; }
   if (!S.currentClass && S.classes.length) S.currentClass = S.classes[0].id;
   window.__S = () => S; window.__KhCal = KhCal;
   renderSettings();
