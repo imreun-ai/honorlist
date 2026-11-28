@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ប្រព័ន្ធព្រីនតារាងកិត្តិយស</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Koulen&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b2a4a;--muted:#667;--line:#dfe3ec;--bg:#f3f5fa;--card:#fff;--blue:#1b3a8c;--gold:#b8861e;--gold2:#f2d36b;--danger:#c0392b;--ok:#1e8a4c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Battambang','Noto Sans Khmer','Khmer OS Battambang',sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:linear-gradient(90deg,#14296b,#1b3a8c);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header.top h1{font-family:'Moul','Battambang',serif;font-weight:400;font-size:18px;margin:0;color:#fbe9a6}
+header.top .saved{margin-left:auto;font-size:13px;opacity:.85}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{background:rgba(255,255,255,.12);border:0;color:#fff;padding:7px 14px;border-radius:8px;cursor:pointer}
+nav.tabs button.on{background:#fbe9a6;color:#14296b;font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 12px;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 16px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+label.f input,label.f select,label.f textarea,.in{border:1px solid #cdd3e0;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);font-size:15px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #9db4ff;border-color:#6d8cff}
+.btn{border:0;border-radius:8px;padding:8px 14px;background:var(--blue);color:#fff;cursor:pointer;font-weight:700}
+.btn.alt{background:#e8ecf7;color:var(--blue)}
+.btn.gold{background:linear-gradient(#f7df88,#d4a63a);color:#4a2f00}
+.btn.red{background:#fde8e6;color:var(--danger)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.datebox{background:#fffbea;border:1px solid #ecd98a;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px}
+.datebox b{color:#7a5400}
+table.t{width:100%;border-collapse:collapse}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:middle}
+table.t th{font-size:13px;color:var(--muted);background:#f7f8fc}
+table.t input,table.t select{padding:5px 8px}
+.thumb{width:44px;height:54px;border-radius:6px;object-fit:cover;background:#eef;border:1px solid var(--line);cursor:pointer;display:block}
+.thumb.empty{display:flex;align-items:center;justify-content:center;font-size:11px;color:#889;text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:20px;background:#e8ecf7;cursor:pointer;border:2px solid transparent}
+.chip.on{background:#fff;border-color:var(--blue);color:var(--blue);font-weight:700}
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tplcard{border:2px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;background:#fff;text-align:center}
+.tplcard.on{border-color:var(--blue);box-shadow:0 0 0 3px #c9d6ff}
+.tplcard .mini{width:100%;aspect-ratio:794/1123;position:relative;overflow:hidden;background:#fff;border:1px solid #eee;margin-bottom:6px}
+.tplcard .mini .sheet{position:absolute;left:0;top:0;transform-origin:0 0}
+.preview{background:#8a93a8;padding:14px;border-radius:12px;overflow:hidden}
+.preview .pv{position:relative;margin:0 auto;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+.preview .pv .sheet{position:absolute;left:0;top:0;transform-origin:0 0}
+.hint{font-size:13px;color:var(--muted)}
+.msg{margin-top:8px;font-size:14px}.msg.ok{color:var(--ok)}.msg.err{color:var(--danger)}
+.logo-prev{height:70px;border:1px dashed #bbb;border-radius:8px;padding:4px;background:#fff}
+#printArea{display:none}
+
+/* ========== A4 SHEET ========== */
+.sheet{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-family:'Battambang','Noto Sans Khmer',sans-serif;color:#1b3a8c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .moul{font-family:'Moul','Battambang',serif;font-weight:400}
+.sheet .corner{position:absolute;width:120px;height:120px}
+.sheet .corner.tl{left:12px;top:12px}.sheet .corner.tr{right:12px;top:12px;transform:scaleX(-1)}
+.sheet .corner.bl{left:12px;bottom:12px;transform:scaleY(-1)}.sheet .corner.br{right:12px;bottom:12px;transform:scale(-1,-1)}
+.sheet .bar{position:absolute;background:linear-gradient(90deg,#b8861e,#f2d36b,#b8861e)}
+.sheet .bar.h{height:3px;left:165px;right:165px}.sheet .bar.h.t{top:20px}.sheet .bar.h.b{bottom:20px}
+.sheet .bar.v{width:3px;top:190px;bottom:190px;background:linear-gradient(#b8861e,#f2d36b,#b8861e)}.sheet .bar.v.l{left:24px}.sheet .bar.v.r{right:24px}
+.sheet .frame{position:absolute;inset:16px;border:3px solid #d4a63a;border-radius:6px}
+.sheet .frame.thin{border-width:2px;inset:20px}
+.sheet .kingdom{position:absolute;top:46px;left:0;right:0;text-align:center;line-height:1.7}
+.sheet .kingdom .a{font-size:23px;color:#2a4aa8}.sheet .kingdom .b{font-size:19px;color:#2a4aa8}
+.sheet .kingdom .orn{display:block;margin:2px auto 0;width:60px;height:8px}
+.sheet .logo{position:absolute;left:92px;top:52px;height:92px;max-width:100px;object-fit:contain}
+.sheet .org{position:absolute;left:96px;right:96px;top:158px;font-weight:700;font-size:15px;line-height:1.75;color:#1b3a8c}
+.sheet .title{position:absolute;left:0;right:0;top:234px;text-align:center;font-size:42px;line-height:1.5;color:#1b3a8c}
+.sheet .title.rainbow span:nth-child(1){color:#e0452b}.sheet .title.rainbow span:nth-child(2){color:#e98b17}.sheet .title.rainbow span:nth-child(3){color:#2f9e44}.sheet .title.rainbow span:nth-child(4){color:#1a8fa5}.sheet .title.rainbow span:nth-child(5){color:#3b5bdb}.sheet .title.rainbow span:nth-child(6){color:#7048e8}
+.sheet .sub{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:22px;line-height:1.5;color:#2a4aa8}
+.sheet .sub .cls{display:block;font-family:'Battambang';font-weight:700;font-size:21px;color:#1b3a8c}
+.sheet .body{position:absolute;left:60px;right:60px;top:384px;bottom:250px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.sheet .prow{display:flex;justify-content:center;gap:70px;width:100%}
+.sheet .foot{position:absolute;left:90px;right:90px;bottom:62px;display:flex;justify-content:space-between;text-align:center;font-size:12px;font-weight:700;color:#1b3a8c;line-height:1.8}
+.sheet .foot .col{width:310px}
+.sheet .foot .role{font-size:15px;margin-top:2px}
+.sheet .foot .sig{height:38px;border-bottom:1px solid #aab;margin:0 14px}
+.sheet .foot .nm{margin-top:4px}
+.sheet .nm-text{font-weight:700;line-height:1.3;text-align:center}
+/* t1 laurel */
+.slot1{position:relative;width:240px;display:flex;flex-direction:column;align-items:center}
+.slot1 .wr{position:relative;width:132px;height:106px}
+.slot1 .wr svg.wsv{position:absolute;inset:0;width:100%;height:100%}
+.slot1 .num{position:absolute;left:0;right:0;top:24px;text-align:center;font-family:'Moul','Battambang';font-size:44px;line-height:1.1}
+.slot1.big .wr{width:162px;height:130px}.slot1.big .num{top:32px;font-size:54px}
+.slot1 .rib{margin-top:-18px;position:relative;z-index:2}
+.ribbon{min-width:230px;max-width:300px;min-height:36px;padding:3px 26px;display:flex;align-items:center;justify-content:center;background:linear-gradient(#f9e594,#dcb04a 48%,#b9861f 52%,#f1d377);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);color:#3d2700;filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+/* t2 kids */
+.slot2{width:330px;display:flex;flex-direction:column;align-items:center;position:relative}
+.slot2 .medal{width:44px;height:56px;margin-bottom:-6px;position:relative;z-index:2}
+.slot2 .cloud{position:relative;width:310px;height:94px;display:flex;align-items:center;justify-content:center;border:3px solid #6b6b6b;border-radius:48% 52% 50% 50%/55% 52% 48% 45%;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #bbb}
+.slot2 .cloud .kid{position:absolute;bottom:-6px}.slot2 .cloud .kid.g{left:-30px}.slot2 .cloud .kid.b{right:-30px}
+.slot2 .cloud .nm-text{padding:0 40px;font-size:25px}
+.slot2.big .cloud{height:102px}
+/* t3 photo frame */
+.slot3{width:340px;display:flex;flex-direction:column;align-items:center;position:relative}
+.slot3 .fr{position:relative;width:84px;height:100px;border:5px solid #d4a63a;background:#fff;padding:4px;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.slot3 .fr .in2{width:100%;height:100%;border:4px solid #5b4bc4;background:#eef0ff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Moul';font-size:28px;color:#5b4bc4}
+.slot3 .fr img{width:100%;height:100%;object-fit:cover}
+.slot3 .md{position:absolute;right:-30px;top:34px;width:34px;height:34px;border-radius:50%;background:radial-gradient(#f9e594,#c8962a);border:2px dashed #8a5f00;display:flex;align-items:center;justify-content:center;font-family:'Moul';font-size:15px;color:#6b4300}
+.slot3 .rib{margin-top:6px}
+.slot3 .ribbon{min-width:300px}
+/* t4 simple */
+.slot4{width:320px;display:flex;flex-direction:column;align-items:center}
+.slot4 .n{font-family:'Moul';font-size:44px;line-height:1.2}
+.slot4 .box{width:290px;min-height:76px;border:3px solid #d4a63a;outline:1px solid #d4a63a;outline-offset:-9px;display:flex;align-items:center;justify-content:center;padding:10px 18px;background:#fff}
+.slot4 .box .nm-text{font-size:27px;color:#1b3a8c}
+
+@media (max-width:700px){.sheet-wrap{overflow:auto}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:#fff}
+ header.top,main{display:none!important}
+ #printArea{display:block!important}
+ #printArea .sheet{page-break-after:always;break-after:page;margin:0;transform:none}
+ #printArea .sheet:last-child{page-break-after:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#9b7418"/><stop offset=".25" stop-color="#f6dc7a"/><stop offset=".5" stop-color="#b8892a"/><stop offset=".75" stop-color="#f3d978"/><stop offset="1" stop-color="#8e6812"/>
+  </linearGradient>
+  <symbol id="corner" viewBox="0 0 150 150">
+   <g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 142V34Q8 8 34 8H142" stroke-width="5"/>
+    <path d="M22 128V48Q22 22 48 22H128" stroke-width="2"/>
+    <path d="M30 30C30 72 56 100 98 92C120 87 122 62 104 58C90 55 82 70 92 76" stroke-width="5"/>
+    <path d="M30 30C72 30 100 56 92 98C87 120 62 122 58 104C55 90 70 82 76 92" stroke-width="5"/>
+    <path d="M30 30C55 55 70 70 84 84" stroke-width="3"/>
+   </g>
+   <g fill="url(#gold)">
+    <ellipse cx="70" cy="46" rx="17" ry="6" transform="rotate(25 70 46)"/><ellipse cx="108" cy="38" rx="16" ry="5.5" transform="rotate(10 108 38)"/>
+    <ellipse cx="46" cy="70" rx="17" ry="6" transform="rotate(65 46 70)"/><ellipse cx="38" cy="108" rx="16" ry="5.5" transform="rotate(80 38 108)"/>
+    <ellipse cx="104" cy="104" rx="12" ry="5" transform="rotate(45 104 104)"/>
+    <circle cx="30" cy="30" r="7"/><circle cx="132" cy="14" r="4"/><circle cx="14" cy="132" r="4"/>
+   </g>
+  </symbol>
+  <symbol id="orn" viewBox="0 0 60 8"><path d="M2 4H24M36 4H58" stroke="#2a4aa8" stroke-width="1.2"/><path d="M30 0.5L33.5 4L30 7.5L26.5 4Z" fill="#2a4aa8"/></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <h1>ប្រព័ន្ធព្រីនតារាងកិត្តិយស</h1>
+ <nav class="tabs" id="tabs">
+  <button data-tab="settings" class="on">១. ការកំណត់</button>
+  <button data-tab="students">២. ថ្នាក់ និងសិស្ស</button>
+  <button data-tab="print">៣. ព្រីនតារាង</button>
+  <button data-tab="data">៤. ទិន្នន័យ & GitHub</button>
+ </nav>
+ <span class="saved" id="saved"></span>
+</header>
+
+<main>
+ <!-- SETTINGS -->
+ <section class="panel on" id="p-settings">
+  <div class="card">
+   <h2>ព័ត៌មានស្ថាប័ន</h2>
+   <div class="grid">
+    <label class="f">ឈ្មោះមន្ទីរ<input id="s-dept"></label>
+    <label class="f">ឈ្មោះការិយាល័យ<input id="s-office"></label>
+    <label class="f">ឈ្មោះសាលា<input id="s-school"></label>
+    <label class="f">ទីកន្លែង (ធ្វើនៅ ...)<input id="s-place"></label>
+    <label class="f">ឈ្មោះនាយកសាលា<input id="s-director"></label>
+    <label class="f">ឡូហ្គោ / និមិត្តសញ្ញា (ជ្រើសរូប)
+      <input type="file" id="s-logo" accept="image/*"></label>
+   </div>
+   <div class="row" style="margin-top:10px"><img id="logoPrev" class="logo-prev" alt="" hidden><button class="btn red sm" id="logoDel" hidden>លុបឡូហ្គោ</button></div>
+  </div>
+  <div class="card">
+   <h2>កាលបរិច្ឆេទ</h2>
+   <label class="f" style="max-width:260px">ជ្រើសថ្ងៃ ខែ ឆ្នាំ (សុរិយគតិ)<input type="date" id="s-date"></label>
+   <div class="datebox" id="dateBox"></div>
+   <p class="hint">ចន្ទគតិ (ថ្ងៃកើត/រោច ខែ ឆ្នាំ ស័ក ព.ស.) ត្រូវបានគណនាស្វ័យប្រវត្តិ។ ចំណាត់ថ្នាក់សិស្សរក្សាទុកតាមខែនៃកាលបរិច្ឆេទនេះ។</p>
+  </div>
+ </section>
+
+ <!-- STUDENTS -->
+ <section class="panel" id="p-students">
+  <div class="card">
+   <h2>ថ្នាក់រៀន</h2>
+   <div class="chips" id="classChips"></div>
+   <div class="grid" style="margin-top:12px">
+    <label class="f">ឈ្មោះថ្នាក់ (ឧ. ទី២-ក)<input id="c-name"></label>
+    <label class="f">គ្រូបន្ទុកថ្នាក់<input id="c-teacher"></label>
+   </div>
+   <div class="row" style="margin-top:10px">
+    <button class="btn" id="c-add">+ បន្ថែមថ្នាក់ថ្មី</button>
+    <button class="btn alt" id="c-save">រក្សាទុកការកែប្រែថ្នាក់ដែលបានជ្រើស</button>
+    <button class="btn red" id="c-del">លុបថ្នាក់ដែលបានជ្រើស</button>
+    <button class="btn gold sm" id="c-sample">បញ្ចូលទិន្នន័យគំរូ</button>
+   </div>
+  </div>
+  <div class="card">
+   <h2>សិស្ស — <span id="stuTitle"></span></h2>
+   <div class="grid">
+    <label class="f">ឈ្មោះសិស្ស<input id="a-name"></label>
+    <label class="f">ភេទ<select id="a-gender"><option>ប្រុស</option><option>ស្រី</option></select></label>
+    <label class="f">ចំណាត់ថ្នាក់ (<span class="periodLbl"></span>)<input id="a-rank" type="number" min="1" placeholder="1, 2, 3 ..."></label>
+    <label class="f">រូបថត<input type="file" id="a-photo" accept="image/*"></label>
+   </div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="a-add">+ បន្ថែមសិស្ស</button>
+    <details style="flex:1;min-width:260px"><summary class="hint" style="cursor:pointer">បញ្ចូលច្រើននាក់ក្នុងពេលតែមួយ</summary>
+     <textarea id="bulk" class="in" rows="4" placeholder="មួយបន្ទាត់ក្នុងមួយសិស្ស៖ ឈ្មោះ, ភេទ(ប្រុស/ស្រី), ចំណាត់ថ្នាក់&#10;សាន់ អាស្មាក់, ប្រុស, 1"></textarea>
+     <button class="btn alt sm" id="bulkAdd" style="margin-top:6px">បន្ថែមទាំងអស់</button></details></div>
+   <div style="overflow:auto;margin-top:14px">
+    <table class="t"><thead><tr><th>#</th><th>រូប</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ចំណាត់ថ្នាក់ <span class="periodLbl"></span></th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
+   </div>
+   <p class="hint" id="stuEmpty" hidden>មិនទាន់មានសិស្សក្នុងថ្នាក់នេះ។</p>
+  </div>
+ </section>
+
+ <!-- PRINT -->
+ <section class="panel" id="p-print">
+  <div class="card">
+   <h2>ជ្រើសថ្នាក់ និងគំរូ</h2>
+   <div class="grid" style="margin-bottom:12px">
+    <label class="f">ថ្នាក់ដែលត្រូវព្រីន<select id="pr-class"></select></label>
+    <label class="f">កាលបរិច្ឆេទ<input type="date" id="pr-date"></label>
+   </div>
+   <div class="tplgrid" id="tplGrid"></div>
+  </div>
+  <div class="card">
+   <div class="row" style="margin-bottom:10px"><h2 style="margin:0">មើលជាមុន</h2><button class="btn gold" id="doPrint" style="margin-left:auto">🖨 ព្រីន / រក្សាទុកជា PDF</button></div>
+   <div class="preview"><div class="pv" id="pv"></div></div>
+   <p class="hint">នៅពេលព្រីន សូមជ្រើស «ទំហំ A4», «គ្មានរឹម (Margins: None)» និងបើក «Background graphics»។</p>
+  </div>
+ </section>
+
+ <!-- DATA -->
+ <section class="panel" id="p-data">
+  <div class="card">
+   <h2>ទិន្នន័យក្នុងម៉ាស៊ីន</h2>
+   <p class="hint">ទិន្នន័យទាំងអស់ត្រូវបានរក្សាទុកក្នុងកុំព្យូទ័រ/ទូរស័ព្ទនេះ (IndexedDB របស់ browser)។ ត្រូវបម្រុងទុកជាប្រចាំ។</p>
+   <div class="row"><button class="btn" id="exp">⬇ បម្រុងទុកជាឯកសារ JSON</button>
+   <label class="btn alt" style="cursor:pointer">⬆ នាំចូល JSON<input type="file" id="imp" accept="application/json,.json" hidden></label></div>
+   <div class="msg" id="dataMsg"></div>
+  </div>
+  <div class="card">
+   <h2>ភ្ជាប់ GitHub (បម្រុងទុក / ស្តារទិន្នន័យ)</h2>
+   <p class="hint">ទិន្នន័យនៅតែរក្សាក្នុងម៉ាស៊ីន។ GitHub ប្រើសម្រាប់បម្រុងទុកទៅ repository របស់អ្នក។ សូមប្រើ <b>Fine-grained token</b> ដែលមានសិទ្ធិ <i>Contents: Read and write</i> លើ repo តែមួយនេះ។ Token រក្សាតែក្នុងម៉ាស៊ីននេះ ហើយមិនបញ្ចូលក្នុងការបម្រុងទុកទេ។ ប្រើ repo ឯកជន (Private) ព្រោះមានឈ្មោះ និងរូបសិស្ស។</p>
+   <div class="grid">
+    <label class="f">GitHub Username / Organization<input id="g-owner" placeholder="your-username"></label>
+    <label class="f">Repository<input id="g-repo" placeholder="honor-roll-data"></label>
+    <label class="f">Branch<input id="g-branch" placeholder="main"></label>
+    <label class="f">ឈ្មោះឯកសារ<input id="g-path" placeholder="honor-roll-backup.json"></label>
+    <label class="f">Personal Access Token<input id="g-token" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+   </div>
+   <div class="row" style="margin-top:10px"><button class="btn" id="g-push">⬆ បម្រុងទុកទៅ GitHub</button><button class="btn alt" id="g-pull">⬇ ស្តារពី GitHub</button></div>
+   <div class="msg" id="ghMsg"></div>
+  </div>
+ </section>
+</main>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KH = ['០','១','២','៣','៤','៥','៦','៧','៨','៩'];
+const kn = n => String(n).replace(/\d/g, d => KH[d]);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+
+/* ================= Khmer lunar calendar (Phylypo Tum algorithm) ================= */
+const KhCal = (() => {
+  const aharakoune = y => (y * 292207 + 373) % 800;
+  const harakoune = y => Math.floor((y * 292207 + 373) / 800) + 1;
+  const avomane = y => (11 * harakoune(y) + 650) % 692;
+  const regularLeap = y => 800 - aharakoune(y) <= 207;
+  const bodethey = y => { const h = harakoune(y); return (h + Math.floor((11 * h + 650) / 692)) % 30; };
+  const jaisLeap = y => { const b0 = bodethey(y), b1 = bodethey(y + 1); return b0 > 24 || b0 < 6 || (b0 === 24 && b1 === 6) || (b0 === 25 && b1 === 5); };
+  const protetin = (y, depth = 0) => {
+    const a0 = avomane(y), a1 = avomane(y + 1), n = regularLeap(y);
+    let v = n && a0 < 127;
+    if (!n) { if (a0 === 137 && a1 === 0) v = false; else if (a0 < 138) v = true; }
+    if (!v && depth < 50) v = jaisLeap(y - 1) && protetin(y - 1, depth + 1);
+    return v;
+  };
+  const greatLeap = y => protetin(y) && !jaisLeap(y);
+  const daysInYear = y => jaisLeap(y) ? 384 : (greatLeap(y) ? 355 : 354);
+  const monthsOfYear = y => {
+    const leap = jaisLeap(y), n = 12 + (leap ? 1 : 0), r = [];
+    for (let i = 0; i < n; i++) { let j = i; if (leap && j >= 8) j--; r.push(29 + (j % 2 ? 1 : 0) + ((j === 6 && greatLeap(y)) ? 1 : 0)); }
+    return r;
+  };
+  const sakDay = y => { const bo = bodethey(y); if (!jaisLeap(y - 1) || !protetin(y - 1)) return bo < 6 ? bo + 1 : bo; return bo + 1; };
+  const langSak = y => { const i = sakDay(y); return { month: (i >= 6 && i <= 29) ? 5 : 4, day: i }; };
+  const EPOCH = 332;
+  function lunar(Y, M, D) {
+    const dn = Date.UTC(Y, M - 1, D) / 86400000;
+    const diff = Math.abs(dn - EPOCH);
+    let y = Y - 638, lo = 1333, hi = y, c = 0;
+    if (lo > hi) [lo, hi] = [hi, lo];
+    for (let k = lo; k < hi; k++) c += daysInYear(k);
+    let day = Math.abs(diff - c) + 1;
+    const BE = Y + 543 + (day > 162 ? 1 : 0);
+    const len = daysInYear(y);
+    if (day > len) { day -= len; y++; }
+    const months = monthsOfYear(y); let m = 0;
+    for (const l of months) { if (day <= l) break; day -= l; m++; }
+    const leap = jaisLeap(y);
+    const sk = langSak(y), tm = sk.month - 1;
+    const JE = y - ((m < tm || (m === tm && day < sk.day)) ? 1 : 0);
+    return { day, m, y, BE, leap, JE };
+  }
+  const MONTHS = ['មិគសិរ','បុស្ស','មាឃ','ផល្គុន','ចេត្រ','ពិសាខ','ជេស្ឋ','អាសាឍ','ស្រាពណ៍','ភទ្របទ','អស្សុជ','កត្តិក'];
+  const ANIMALS = ['ជូត','ឆ្លូវ','ខាល','ថោះ','រោង','ម្សាញ់','មមី','មមែ','វក','រកា','ច','កុរ'];
+  const SAKS = ['សំរឹទ្ធិស័ក','ឯកស័ក','ទោស័ក','ត្រីស័ក','ចត្វាស័ក','បញ្ចស័ក','ឆស័ក','សប្តស័ក','អដ្ឋស័ក','នព្វស័ក'];
+  const WEEK = ['អាទិត្យ','ច័ន្ទ','អង្គារ','ពុធ','ព្រហស្បតិ៍','សុក្រ','សៅរ៍'];
+  const SOLAR = ['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+  function monthName(r) {
+    if (r.leap) { if (r.m === 7) return 'បឋមាសាឍ'; if (r.m === 8) return 'ទុតិយាសាឍ'; return MONTHS[r.m > 8 ? r.m - 1 : r.m]; }
+    return MONTHS[r.m];
+  }
+  function info(iso) {
+    const [Y, M, D] = iso.split('-').map(Number);
+    const r = lunar(Y, M, D);
+    const next = new Date(Date.UTC(Y, M - 1, D + 2));          // animal-year changes at Moha Songkran (2 days before Lerng Sak)
+    const rn = lunar(next.getUTCFullYear(), next.getUTCMonth() + 1, next.getUTCDate());
+    const wd = WEEK[new Date(Date.UTC(Y, M - 1, D)).getUTCDay()];
+    const lunarDay = r.day <= 15 ? kn(r.day) + 'កើត' : kn(r.day - 15) + 'រោច';
+    const lm = monthName(r), animal = ANIMALS[(rn.JE + 10) % 12], sak = SAKS[r.JE % 10];
+    return {
+      weekday: wd, lunarDay, lunarMonth: lm, animal, sak, be: r.BE,
+      lunarLine: `ថ្ងៃ${wd} ${lunarDay} ខែ${lm} ឆ្នាំ${animal} ${sak} ពុទ្ធសករាជ ${kn(r.BE)}`,
+      solarText: `ថ្ងៃទី${kn(D)} ខែ${SOLAR[M - 1]} ឆ្នាំ${kn(Y)}`,
+      monthName: SOLAR[M - 1], raw: r
+    };
+  }
+  return { info, lunar };
+})();
+
+/* ================= storage (IndexedDB w/ localStorage fallback) ================= */
+const Store = (() => {
+  let db = null;
+  const open = () => new Promise(res => {
+    try {
+      const rq = indexedDB.open('honor-roll', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
+      rq.onsuccess = () => { db = rq.result; res(); };
+      rq.onerror = () => res();
+    } catch (e) { res(); }
+  });
+  const get = k => new Promise(res => {
+    if (!db) { try { res(JSON.parse(localStorage.getItem('hr_' + k))); } catch (e) { res(null); } return; }
+    const rq = db.transaction('kv').objectStore('kv').get(k);
+    rq.onsuccess = () => res(rq.result ?? null); rq.onerror = () => res(null);
+  });
+  const set = (k, v) => new Promise(res => {
+    if (!db) { try { localStorage.setItem('hr_' + k, JSON.stringify(v)); } catch (e) {} res(); return; }
+    const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(); tx.onerror = () => res();
+  });
+  return { open, get, set };
+})();
+
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const defaults = () => ({
+  settings: { dept: 'មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តពោធិ៍សាត់', office: 'ការិយាល័យអប់រំ យុវជន និងកីឡា នៃរដ្ឋបាលស្រុកកណ្តៀង', school: 'វិទ្យាល័យ ហ៊ុន សែន កណ្តៀង', place: 'ខេត្តពោធិ៍សាត់', director: '', logo: '', date: today(), template: 't1' },
+  classes: [], students: [], currentClass: null,
+  github: { owner: '', repo: '', branch: 'main', path: 'honor-roll-backup.json', token: '' }
+});
+let S = defaults();
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  $('#saved').textContent = 'កំពុងរក្សាទុក...';
+  saveTimer = setTimeout(async () => { await Store.set('state', S); $('#saved').textContent = '✓ បានរក្សាទុកក្នុងម៉ាស៊ីន'; }, 350);
+}
+const period = () => (S.settings.date || today()).slice(0, 7);
+const curClass = () => S.classes.find(c => c.id === S.currentClass) || null;
+
+/* ================= image resize ================= */
+function resizeImage(file, max, type = 'image/jpeg', q = 0.82) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => { const im = new Image(); im.onload = () => {
+      const k = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+      const x = c.getContext('2d'); if (type === 'image/jpeg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL(type, q)); };
+      im.onerror = rej; im.src = fr.result; };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
+}
+
+/* ================= tabs ================= */
+function showTab(t) {
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
+  if (t === 'students') renderStudents();
+  if (t === 'print') renderPrint();
+  if (t === 'data') renderData();
+  if (t === 'settings') renderSettings();
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
+
+/* ================= settings ================= */
+function renderDateBox() {
+  const i = KhCal.info(S.settings.date || today());
+  $('#dateBox').innerHTML = `<div><b>ចន្ទគតិ៖</b> ${esc(i.lunarLine)}</div><div><b>សុរិយគតិ៖</b> ${esc(S.settings.place)} ${esc(i.solarText)}</div>`;
+  $$('.periodLbl').forEach(e => e.textContent = 'ខែ' + i.monthName + ' ' + kn(S.settings.date.slice(0, 4)));
+}
+function renderSettings() {
+  const s = S.settings;
+  $('#s-dept').value = s.dept; $('#s-office').value = s.office; $('#s-school').value = s.school; $('#s-place').value = s.place; $('#s-director').value = s.director; $('#s-date').value = s.date;
+  $('#logoPrev').hidden = $('#logoDel').hidden = !s.logo; if (s.logo) $('#logoPrev').src = s.logo;
+  renderDateBox();
+}
+[['dept'],['office'],['school'],['place'],['director']].forEach(([k]) => $('#s-' + k).addEventListener('input', e => { S.settings[k] = e.target.value; renderDateBox(); save(); }));
+$('#s-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; renderDateBox(); save(); });
+$('#s-logo').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; S.settings.logo = await resizeImage(f, 400, 'image/png'); e.target.value = ''; renderSettings(); save(); });
+$('#logoDel').addEventListener('click', () => { S.settings.logo = ''; renderSettings(); save(); });
+
+/* ================= classes & students ================= */
+function renderStudents() {
+  renderDateBox();
+  $('#classChips').innerHTML = S.classes.map(c => `<span class="chip ${c.id === S.currentClass ? 'on' : ''}" data-id="${c.id}">${esc(c.name)}</span>`).join('') || '<span class="hint">មិនទាន់មានថ្នាក់ — សូមបន្ថែមថ្នាក់ខាងក្រោម</span>';
+  const c = curClass();
+  $('#c-name').value = c ? c.name : ''; $('#c-teacher').value = c ? c.teacher : '';
+  $('#stuTitle').textContent = c ? c.name : 'សូមជ្រើសថ្នាក់';
+  const list = c ? S.students.filter(s => s.classId === c.id) : [];
+  const p = period();
+  $('#stuBody').innerHTML = list.map((s, i) => `<tr data-id="${s.id}">
+    <td>${i + 1}</td>
+    <td>${s.photo ? `<img class="thumb" src="${s.photo}" data-act="photo" title="ប្តូររូប">` : `<div class="thumb empty" data-act="photo">+រូប</div>`}</td>
+    <td><input class="in" data-f="name" value="${esc(s.name)}"></td>
+    <td><select data-f="gender"><option ${s.gender === 'ប្រុស' ? 'selected' : ''}>ប្រុស</option><option ${s.gender === 'ស្រី' ? 'selected' : ''}>ស្រី</option></select></td>
+    <td><input class="in" style="width:90px" type="number" min="1" data-f="rank" value="${s.ranks && s.ranks[p] ? s.ranks[p] : ''}"></td>
+    <td><button class="btn red sm" data-act="del">លុប</button></td></tr>`).join('');
+  $('#stuEmpty').hidden = !c || list.length > 0;
+}
+$('#classChips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; S.currentClass = c.dataset.id; save(); renderStudents(); });
+$('#c-add').addEventListener('click', () => {
+  const name = $('#c-name').value.trim(); if (!name) return alert('សូមបញ្ចូលឈ្មោះថ្នាក់');
+  const c = { id: uid(), name, teacher: $('#c-teacher').value.trim() }; S.classes.push(c); S.currentClass = c.id; save(); renderStudents();
+});
+$('#c-save').addEventListener('click', () => { const c = curClass(); if (!c) return; c.name = $('#c-name').value.trim() || c.name; c.teacher = $('#c-teacher').value.trim(); save(); renderStudents(); });
+$('#c-del').addEventListener('click', () => {
+  const c = curClass(); if (!c) return; if (!confirm(`លុបថ្នាក់ «${c.name}» និងសិស្សទាំងអស់ក្នុងថ្នាក់នេះ?`)) return;
+  S.students = S.students.filter(s => s.classId !== c.id); S.classes = S.classes.filter(x => x.id !== c.id); S.currentClass = S.classes[0]?.id || null; save(); renderStudents();
+});
+$('#c-sample').addEventListener('click', () => {
+  const c = { id: uid(), name: 'ទី២-ក', teacher: 'ជ័យ ធិតា' }; S.classes.push(c); S.currentClass = c.id;
+  [['សាន់ អាស្មាក់','ប្រុស'],['ខេង សីហាបញ្ញាសិដ្ឋ','ប្រុស'],['ខេងសីហា បញ្ញាសិដ្ឋ','ស្រី'],['ឃៀង យូគីង','ស្រី'],['ជឿន ចាន់ណា','ស្រី'],['សុខ វិសាល','ប្រុស']].forEach((a, i) => S.students.push({ id: uid(), classId: c.id, name: a[0], gender: a[1], photo: '', ranks: { [period()]: i + 1 } }));
+  save(); renderStudents();
+});
+let newPhoto = '';
+$('#a-photo').addEventListener('change', async e => { const f = e.target.files[0]; newPhoto = f ? await resizeImage(f, 360) : ''; });
+$('#a-add').addEventListener('click', () => {
+  const c = curClass(); if (!c) return alert('សូមជ្រើស ឬបង្កើតថ្នាក់ជាមុន');
+  const name = $('#a-name').value.trim(); if (!name) return alert('សូមបញ្ចូលឈ្មោះសិស្ស');
+  const r = parseInt($('#a-rank').value, 10);
+  S.students.push({ id: uid(), classId: c.id, name, gender: $('#a-gender').value, photo: newPhoto, ranks: r > 0 ? { [period()]: r } : {} });
+  $('#a-name').value = ''; $('#a-rank').value = ''; $('#a-photo').value = ''; newPhoto = ''; save(); renderStudents(); $('#a-name').focus();
+});
+$('#bulkAdd').addEventListener('click', () => {
+  const c = curClass(); if (!c) return alert('សូមជ្រើស ឬបង្កើតថ្នាក់ជាមុន');
+  let n = 0;
+  $('#bulk').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+    const [name, g, r] = l.split(/[,\t;]/).map(x => x.trim()); if (!name) return;
+    const rk = parseInt(r, 10);
+    S.students.push({ id: uid(), classId: c.id, name, gender: /ស្រី|f/i.test(g || '') ? 'ស្រី' : 'ប្រុស', photo: '', ranks: rk > 0 ? { [period()]: rk } : {} }); n++;
+  });
+  $('#bulk').value = ''; save(); renderStudents();
+});
+$('#stuBody').addEventListener('input', e => {
+  const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return;
+  const s = S.students.find(x => x.id === tr.dataset.id); if (!s) return;
+  if (f === 'rank') { s.ranks = s.ranks || {}; const v = parseInt(e.target.value, 10); if (v > 0) s.ranks[period()] = v; else delete s.ranks[period()]; }
+  else s[f] = e.target.value;
+  save();
+});
+$('#stuBody').addEventListener('click', e => {
+  const tr = e.target.closest('tr'), a = e.target.dataset.act; if (!tr || !a) return;
+  const s = S.students.find(x => x.id === tr.dataset.id);
+  if (a === 'del') { if (confirm(`លុប «${s.name}»?`)) { S.students = S.students.filter(x => x !== s); save(); renderStudents(); } }
+  if (a === 'photo') { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.onchange = async () => { if (inp.files[0]) { s.photo = await resizeImage(inp.files[0], 360); save(); renderStudents(); } }; inp.click(); }
+});
+
+/* ================= templates ================= */
+const RANKCOL = ['', '#1b3a8c', '#8c1d40', '#6a3fa0', '#2e8b3d', '#c8102e'];
+const TPLS = [
+  { id: 't1', name: 'គំរូ ១ · កម្រងមាស' },
+  { id: 't2', name: 'គំរូ ២ · កុមារ' },
+  { id: 't3', name: 'គំរូ ៣ · ស៊ុមរូបថត' },
+  { id: 't4', name: 'គំរូ ៤ · ស៊ុមសាមញ្ញ' }
+];
+const namesForRank = (cls, r) => {
+  if (!cls) return [];
+  const p = period();
+  return S.students.filter(s => s.classId === cls.id && s.ranks && s.ranks[p] === r).sort((a, b) => a.name.localeCompare(b.name));
+};
+function nameHtml(list, base) {
+  if (!list.length) return '';
+  return list.map(s => { const len = Array.from(s.name).length; const fs = Math.max(base * 0.55, Math.min(base, base * 15 / Math.max(len, 1) * 1.05)); return `<div class="nm-text" style="font-size:${fs.toFixed(1)}px">${esc(s.name)}</div>`; }).join('');
+}
+function wreathSvg() {
+  let leaves = ''; const cx = 100, cy = 88, r = 64;
+  for (const side of [-1, 1]) for (let i = 0; i < 11; i++) {
+    const a = (12 + i * 14.5) * Math.PI / 180, tx = side * Math.cos(a), ty = -Math.sin(a);
+    const ang = Math.atan2(ty, tx) * 180 / Math.PI;
+    for (const [dr, da, fill] of [[7, 28, 'url(#gold)'], [-8, -28, '#b4841f']]) {
+      const x = cx + side * (r + dr) * Math.sin(a), y = cy + (r + dr) * Math.cos(a);
+      leaves += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="12" ry="4.6" fill="${fill}" transform="rotate(${(ang + da).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+  }
+  return `<svg class="wsv" viewBox="0 0 200 170"><path d="M100 152C60 150 32 120 36 78C38 56 48 40 60 30M100 152C140 150 168 120 164 78C162 56 152 40 140 30" fill="none" stroke="url(#gold)" stroke-width="3"/>${leaves}</svg>`;
+}
+const crown = `<svg viewBox="0 0 60 36" width="44" height="26" style="position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:3"><path d="M6 30L2 8L18 18L30 2L42 18L58 8L54 30Z" fill="url(#gold)" stroke="#8a6200" stroke-width="1.5"/><circle cx="2" cy="8" r="3" fill="#e9c75a"/><circle cx="30" cy="2" r="3" fill="#e9c75a"/><circle cx="58" cy="8" r="3" fill="#e9c75a"/></svg>`;
+const kidSvg = (girl) => girl
+  ? `<svg viewBox="0 0 60 110" width="58" height="108"><ellipse cx="30" cy="30" rx="22" ry="22" fill="#8a4b2a"/><circle cx="30" cy="34" r="17" fill="#ffd9b8"/><path d="M12 26Q30 6 48 26Q40 16 30 18Q20 16 12 26Z" fill="#8a4b2a"/><path d="M8 18l12 6-4 8z" fill="#d6283b"/><circle cx="24" cy="35" r="2" fill="#333"/><circle cx="36" cy="35" r="2" fill="#333"/><path d="M25 42Q30 47 35 42" stroke="#c0392b" stroke-width="2" fill="none"/><path d="M16 52H44L50 84H10Z" fill="#2f4aa8"/><rect x="14" y="52" width="32" height="10" fill="#fff"/><rect x="20" y="84" width="6" height="18" fill="#ffd9b8"/><rect x="34" y="84" width="6" height="18" fill="#ffd9b8"/><rect x="17" y="100" width="12" height="7" rx="3" fill="#333"/><rect x="31" y="100" width="12" height="7" rx="3" fill="#333"/></svg>`
+  : `<svg viewBox="0 0 60 110" width="58" height="108"><circle cx="30" cy="32" r="17" fill="#ffd9b8"/><path d="M12 30Q14 8 32 10Q50 10 48 30Q44 20 30 20Q18 20 12 30Z" fill="#b5541c"/><circle cx="24" cy="34" r="2" fill="#333"/><circle cx="36" cy="34" r="2" fill="#333"/><path d="M25 41Q30 46 35 41" stroke="#c0392b" stroke-width="2" fill="none"/><rect x="12" y="52" width="36" height="32" rx="5" fill="#1f2f6b"/><rect x="26" y="52" width="8" height="20" fill="#fff"/><rect x="14" y="84" width="14" height="18" fill="#555"/><rect x="32" y="84" width="14" height="18" fill="#555"/><rect x="12" y="100" width="16" height="7" rx="3" fill="#222"/><rect x="32" y="100" width="16" height="7" rx="3" fill="#222"/></svg>`;
+const medalSvg = (n, col) => `<svg class="medal" viewBox="0 0 44 56"><path d="M8 0H20L24 26H12Z" fill="${col}"/><path d="M36 0H24L20 26H32Z" fill="${col}" opacity=".75"/><circle cx="22" cy="34" r="17" fill="#fff" stroke="${col}" stroke-width="4"/><text x="22" y="42" text-anchor="middle" font-family="Moul,Battambang,serif" font-size="20" fill="${col}">${kn(n)}</text></svg>`;
+const initials = name => name.trim().split(/\s+/).slice(0, 2).map(w => Array.from(w)[0] || '').join('');
+
+function slotHtml(tpl, r, list) {
+  const col = RANKCOL[r], big = r === 1 ? ' big' : '', nm = list.length;
+  if (tpl === 't1') return `<div class="slot1${big}"><div class="wr">${r === 1 ? crown : ''}${wreathSvg()}<div class="num" style="color:${col}">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`;
+  if (tpl === 't2') return `<div class="slot2${big}">${medalSvg(r, col)}<div class="cloud"><span class="kid g">${kidSvg(true)}</span><span class="kid b">${kidSvg(false)}</span>${nameHtml(list, 25) || '&nbsp;'}</div></div>`;
+  if (tpl === 't3') { const s = list[0]; return `<div class="slot3"><div class="fr"><div class="in2">${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div><div class="md">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`; }
+  return `<div class="slot4"><div class="n" style="color:${col}">${kn(r)}</div><div class="box">${nameHtml(list, 27) || '&nbsp;'}</div></div>`;
+}
+function sheetHtml(cls, tpl, dateIso) {
+  const st = S.settings, di = KhCal.info(dateIso || st.date);
+  const slots = [1, 2, 3, 4, 5].map(r => slotHtml(tpl, r, namesForRank(cls, r)));
+  const corners = ['tl', 'tr', 'bl', 'br'].map(c => `<svg class="corner ${c}"><use href="#corner"/></svg>`).join('');
+  const deco = (tpl === 't2') ? `<div class="frame"></div>` + corners : (tpl === 't3') ? `<div class="frame thin"></div>` + corners : corners + `<div class="bar h t"></div><div class="bar h b"></div><div class="bar v l"></div><div class="bar v r"></div>`;
+  const title = (tpl === 't2' || tpl === 't3') ? `<div class="title moul rainbow">${Array.from('តារាងកិត្តិយស').length ? ['តារា','ង','កិ','ត្តិ','យ','ស'].map(x => `<span>${x}</span>`).join('') : ''}</div>` : `<div class="title moul">តារាងកិត្តិយស</div>`;
+  const place = esc(st.place);
+  return `<div class="sheet">${deco}
+   <div class="kingdom moul"><div class="a">ព្រះរាជាណាចក្រកម្ពុជា</div><div class="b">ជាតិ សាសនា ព្រះមហាក្សត្រ</div><svg class="orn"><use href="#orn"/></svg></div>
+   ${st.logo ? `<img class="logo" src="${st.logo}">` : ''}
+   <div class="org">${esc(st.dept)}<br>${esc(st.office)}<br>${esc(st.school)}</div>
+   ${title}
+   <div class="sub moul">ប្រចាំខែ ${esc(di.monthName)}${cls ? `<span class="cls">ថ្នាក់ទី៖ ${esc(cls.name)}</span>` : ''}</div>
+   <div class="body"><div class="prow">${slots[0]}</div><div class="prow">${slots[1]}${slots[2]}</div><div class="prow">${slots[3]}${slots[4]}</div></div>
+   <div class="foot">
+    <div class="col"><div>${esc(di.lunarLine)}</div><div>ធ្វើនៅ ${place} ${esc(di.solarText)}</div><div class="role">នាយកសាលា</div><div class="sig"></div><div class="nm">${esc(st.director)}</div></div>
+    <div class="col"><div>${esc(di.lunarLine)}</div><div>ធ្វើនៅ ${place} ${esc(di.solarText)}</div><div class="role">គ្រូបន្ទុកថ្នាក់</div><div class="sig"></div><div class="nm">${esc(cls ? cls.teacher : '')}</div></div>
+   </div></div>`;
+}
+
+/* ================= print tab ================= */
+function scaleInto(box, w) { // place first .sheet in box scaled to width w
+  const k = w / 794; const sh = $('.sheet', box); sh.style.transform = `scale(${k})`; box.style.width = w + 'px'; box.style.height = (1123 * k) + 'px';
+}
+function renderPrint() {
+  const sel = $('#pr-class');
+  sel.innerHTML = (S.classes.length > 1 ? `<option value="__all">ថ្នាក់ទាំងអស់ (${kn(S.classes.length)})</option>` : '') + S.classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('') || '<option value="">(មិនទាន់មានថ្នាក់)</option>';
+  sel.value = S.printClass || S.currentClass || (S.classes.length > 1 ? '__all' : (S.classes[0]?.id || ''));
+  if (![...sel.options].some(o => o.value === sel.value)) sel.selectedIndex = 0;
+  $('#pr-date').value = S.settings.date;
+  drawPrint();
+}
+function selectedClasses() { const v = $('#pr-class').value; if (v === '__all') return S.classes; const c = S.classes.find(x => x.id === v); return c ? [c] : [null]; }
+function drawPrint() {
+  const cl = selectedClasses()[0] || null, tpl = S.settings.template, di = S.settings.date;
+  $('#tplGrid').innerHTML = TPLS.map(t => `<div class="tplcard ${t.id === tpl ? 'on' : ''}" data-id="${t.id}"><div class="mini">${sheetHtml(cl, t.id, di)}</div><b>${t.name}</b></div>`).join('');
+  $$('#tplGrid .mini').forEach(m => scaleInto(m, m.clientWidth || 160));
+  const pv = $('#pv'); pv.innerHTML = sheetHtml(cl, tpl, di);
+  const w = Math.min(794, Math.max(280, $('.preview').clientWidth - 28)); scaleInto(pv, w);
+}
+$('#tplGrid').addEventListener('click', e => { const c = e.target.closest('.tplcard'); if (!c) return; S.settings.template = c.dataset.id; save(); drawPrint(); });
+$('#pr-class').addEventListener('change', e => { S.printClass = e.target.value; drawPrint(); });
+$('#pr-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; save(); drawPrint(); });
+window.addEventListener('resize', () => { if ($('#p-print').classList.contains('on')) drawPrint(); });
+$('#doPrint').addEventListener('click', () => {
+  const classes = selectedClasses();
+  $('#printArea').innerHTML = classes.map(c => sheetHtml(c, S.settings.template, S.settings.date)).join('');
+  setTimeout(() => window.print(), 150);
+});
+window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
+
+/* ================= data / github ================= */
+const exportObj = () => ({ app: 'honor-roll', version: 1, exportedAt: new Date().toISOString(), settings: S.settings, classes: S.classes, students: S.students, currentClass: S.currentClass });
+function importObj(o) {
+  if (!o || o.app !== 'honor-roll') throw new Error('ឯកសារមិនត្រឹមត្រូវ');
+  S.settings = Object.assign(defaults().settings, o.settings); S.classes = o.classes || []; S.students = o.students || []; S.currentClass = o.currentClass || S.classes[0]?.id || null; save();
+}
+function renderData() { const g = S.github; $('#g-owner').value = g.owner; $('#g-repo').value = g.repo; $('#g-branch').value = g.branch; $('#g-path').value = g.path; $('#g-token').value = g.token; }
+['owner','repo','branch','path','token'].forEach(k => $('#g-' + k).addEventListener('input', e => { S.github[k] = e.target.value.trim(); save(); }));
+$('#exp').addEventListener('click', () => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(exportObj())], { type: 'application/json' })); a.download = `honor-roll-${today()}.json`; a.click();
+});
+$('#imp').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return; const m = $('#dataMsg');
+  try { if (!confirm('ការនាំចូលនឹងជំនួសទិន្នន័យបច្ចុប្បន្ន។ បន្ត?')) return; importObj(JSON.parse(await f.text())); m.className = 'msg ok'; m.textContent = '✓ នាំចូលរួចរាល់'; }
+  catch (err) { m.className = 'msg err'; m.textContent = '✗ ' + err.message; } e.target.value = '';
+});
+const b64 = str => { const by = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < by.length; i += 0x8000) bin += String.fromCharCode.apply(null, by.subarray(i, i + 0x8000)); return btoa(bin); };
+function ghCfg() {
+  const g = S.github; if (!g.owner || !g.repo || !g.token) throw new Error('សូមបំពេញ Username, Repository និង Token');
+  const path = (g.path || 'honor-roll-backup.json').split('/').map(encodeURIComponent).join('/');
+  return { url: `https://api.github.com/repos/${encodeURIComponent(g.owner)}/${encodeURIComponent(g.repo)}/contents/${path}`, branch: g.branch || 'main', h: { Authorization: 'Bearer ' + g.token, 'X-GitHub-Api-Version': '2022-11-28' } };
+}
+$('#g-push').addEventListener('click', async () => {
+  const m = $('#ghMsg'); m.className = 'msg'; m.textContent = 'កំពុងបម្រុងទុក...';
+  try {
+    const c = ghCfg(); let sha;
+    const r0 = await fetch(`${c.url}?ref=${encodeURIComponent(c.branch)}`, { headers: { ...c.h, Accept: 'application/vnd.github+json' } });
+    if (r0.ok) sha = (await r0.json()).sha; else if (r0.status !== 404) throw new Error('GitHub ' + r0.status + ' — ពិនិត្យ Token/Repo');
+    const r = await fetch(c.url, { method: 'PUT', headers: { ...c.h, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Backup honor roll ' + new Date().toISOString(), content: b64(JSON.stringify(exportObj())), branch: c.branch, sha }) });
+    if (!r.ok) throw new Error('GitHub ' + r.status + ': ' + ((await r.json().catch(() => ({}))).message || ''));
+    m.className = 'msg ok'; m.textContent = '✓ បម្រុងទុកទៅ GitHub រួចរាល់ (' + new Date().toLocaleTimeString() + ')';
+  } catch (err) { m.className = 'msg err'; m.textContent = '✗ ' + err.message; }
+});
+$('#g-pull').addEventListener('click', async () => {
+  const m = $('#ghMsg'); m.className = 'msg'; m.textContent = 'កំពុងស្តារ...';
+  try {
+    const c = ghCfg(); const r = await fetch(`${c.url}?ref=${encodeURIComponent(c.branch)}`, { headers: { ...c.h, Accept: 'application/vnd.github.raw+json' } });
+    if (!r.ok) throw new Error('GitHub ' + r.status + ' — រកមិនឃើញឯកសារ ឬ Token មិនត្រឹមត្រូវ');
+    if (!confirm('ការស្តារនឹងជំនួសទិន្នន័យបច្ចុប្បន្ន។ បន្ត?')) { m.textContent = ''; return; }
+    importObj(JSON.parse(await r.text())); m.className = 'msg ok'; m.textContent = '✓ ស្តារទិន្នន័យរួចរាល់';
+  } catch (err) { m.className = 'msg err'; m.textContent = '✗ ' + err.message; }
+});
+
+/* ================= init ================= */
+(async () => {
+  await Store.open();
+  const st = await Store.get('state');
+  if (st) { const d = defaults(); S = Object.assign(d, st); S.settings = Object.assign(d.settings, st.settings || {}); S.github = Object.assign(d.github, st.github || {}); }
+  if (!S.currentClass && S.classes.length) S.currentClass = S.classes[0].id;
+  window.__S = () => S; window.__KhCal = KhCal;
+  renderSettings();
+  $('#saved').textContent = st ? '✓ ទិន្នន័យពីម៉ាស៊ីន' : '';
+})();
+</script>
+</body>
+</html>
