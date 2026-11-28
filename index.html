@@ -538,7 +538,7 @@ const namesForRank = (cls, r) => {
 };
 function nameHtml(list, base) {
   if (!list.length) return '';
-  return list.map(s => { const len = Array.from(s.name).length; const fs = Math.max(base * 0.55, Math.min(base, base * 15 / Math.max(len, 1) * 1.05)); return `<div class="nm-text" style="font-size:${fs.toFixed(1)}px">${esc(s.name)}</div>`; }).join('');
+  return list.map(s => { const full = (s.gender === 'ស្រី' ? 'ក. ' : '') + s.name; const len = Array.from(full).length; const fs = Math.max(base * 0.55, Math.min(base, base * 15 / Math.max(len, 1) * 1.05)); return `<div class="nm-text" style="font-size:${fs.toFixed(1)}px">${esc(full)}</div>`; }).join('');
 }
 function wreathSvg() {
   let leaves = ''; const cx = 100, cy = 88, r = 64;
