@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ប្រព័ន្ធព្រីនតារាងកិត្តិយស</title>
+<script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1b3a8c">
 <link rel="icon" href="icon-192.png">
@@ -61,6 +62,14 @@ table.t input,table.t select{padding:5px 8px}
 .msg{margin-top:8px;font-size:14px}.msg.ok{color:var(--ok)}.msg.err{color:var(--danger)}
 .logo-prev{height:70px;border:1px dashed #bbb;border-radius:8px;padding:4px;background:#fff}
 #printArea{display:none}
+#login{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#14296b,#1b3a8c 60%,#2a4aa8);display:flex;align-items:center;justify-content:center;padding:16px}
+#login[hidden]{display:none}
+#login .lbox{background:#fff;border-radius:16px;padding:26px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+#login img{width:84px;height:84px;object-fit:contain}
+#login h2{font-family:'Moul','Battambang',serif;font-weight:400;font-size:18px;color:var(--blue);margin:8px 0}
+#gbtn{display:flex;justify-content:center;margin:14px 0;min-height:44px}
+.who{font-size:13px;display:flex;gap:8px;align-items:center}
+.who button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:6px;padding:3px 10px;cursor:pointer}
 #installBar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;background:#fff;border:2px solid var(--blue);border-radius:12px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);align-items:center;gap:12px;flex-wrap:wrap}
 #installBar img{width:40px;height:40px;border-radius:8px}
 #installBar .tx{flex:1;min-width:200px;font-size:14px}
@@ -185,7 +194,9 @@ table.t input,table.t select{padding:5px 8px}
   <button data-tab="students">២. ថ្នាក់ និងសិស្ស</button>
   <button data-tab="print">៣. ព្រីនតារាង</button>
   <button data-tab="data">៤. ទិន្នន័យ & GitHub</button>
+  <button data-tab="admin" id="tabAdmin" hidden>៥. អ្នកប្រើ (Admin)</button>
  </nav>
+ <span class="who" id="who" hidden><span id="whoMail"></span><button id="logout">ចាកចេញ</button></span>
  <span class="saved" id="saved"></span>
 </header>
 
@@ -282,6 +293,17 @@ table.t input,table.t select{padding:5px 8px}
   </div>
  </section>
 
+ <!-- ADMIN -->
+ <section class="panel" id="p-admin">
+  <div class="card">
+   <h2>អ្នកប្រើដែលអនុញ្ញាត (Gmail)</h2>
+   <p class="hint">មានតែ Gmail ក្នុងបញ្ជីនេះទេ ដែលចូលប្រើប្រព័ន្ធបាន។ Admin ចម្បង (imreun.ai@gmail.com) ត្រូវបានអនុញ្ញាតជានិច្ច។</p>
+   <div class="row" style="margin-bottom:12px"><input id="u-email" class="in" style="max-width:280px" type="email" placeholder="name@gmail.com"><select id="u-role" class="in" style="width:140px"><option value="user">អ្នកប្រើ</option><option value="admin">Admin</option></select><button class="btn" id="u-add">+ បន្ថែម Gmail</button></div>
+   <div style="overflow:auto"><table class="t"><thead><tr><th>Gmail</th><th>តួនាទី</th><th>ស្ថានភាព</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div>
+   <div class="msg" id="uMsg"></div>
+  </div>
+ </section>
+
  <!-- DATA -->
  <section class="panel" id="p-data">
   <div class="card">
@@ -306,6 +328,9 @@ table.t input,table.t select{padding:5px 8px}
   </div>
  </section>
 </main>
+<div id="login" hidden><div class="lbox"><img id="loginLogo" alt=""><h2>ប្រព័ន្ធព្រីនតារាងកិត្តិយស</h2>
+ <p class="hint">សូមចូលដោយប្រើគណនី Gmail ដែលអ្នកគ្រប់គ្រង (admin) បានអនុញ្ញាត</p>
+ <div id="gbtn"></div><div class="msg" id="lmsg"></div><button class="btn alt" id="lout" hidden>ប្តូរគណនី Gmail</button></div></div>
 <div id="printArea"></div>
 <div id="installBar"><img src="icon-192.png" alt=""><div class="tx" id="installTx"><b>ដំឡើង App តារាងកិត្តិយស</b><br><span id="installSub">ប្រើបានដូច App ធម្មតា ហើយបើកបានលឿន ទោះគ្មានអ៊ីនធឺណិត។</span></div><button class="btn gold" id="installBtn">ដំឡើង App</button><button class="btn alt sm" id="installClose">ពេលក្រោយ</button></div>
 
@@ -455,6 +480,7 @@ function showTab(t) {
   if (t === 'print') renderPrint();
   if (t === 'data') renderData();
   if (t === 'settings') renderSettings();
+  if (t === 'admin') renderAdmin();
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.tab); });
 
@@ -744,6 +770,66 @@ $('#g-pull').addEventListener('click', async () => {
   } catch (err) { m.className = 'msg err'; m.textContent = '✗ ' + err.message; }
 });
 
+/* ================= Gmail login (Google Identity + Apps Script allow-list) ================= */
+const AUTH_CFG = window.HR_AUTH || {};
+const AUTH_ON = !!(AUTH_CFG.clientId && AUTH_CFG.scriptUrl);
+let AUTH = null;
+const SESS_KEY = 'hr_auth', OFFLINE_DAYS = 7;
+const readSess = () => { try { return JSON.parse(localStorage.getItem(SESS_KEY)); } catch (e) { return null; } };
+const saveSess = () => { try { localStorage.setItem(SESS_KEY, JSON.stringify({ email: AUTH.email, role: AUTH.role, ts: Date.now() })); } catch (e) {} };
+const lmsg = (t, c) => { const m = $('#lmsg'); m.className = 'msg ' + (c || ''); m.textContent = t; };
+async function authApi(action, payload) {
+  const r = await fetch(AUTH_CFG.scriptUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: AUTH && AUTH.token, ...payload }) });
+  return r.json();
+}
+function unlock() {
+  $('#login').hidden = true;
+  if (AUTH_ON && AUTH) { $('#who').hidden = false; $('#whoMail').textContent = AUTH.email + (AUTH.role === 'admin' ? ' (Admin)' : ''); $('#tabAdmin').hidden = AUTH.role !== 'admin'; }
+}
+function relogin(why) { try { localStorage.removeItem(SESS_KEY); } catch (e) {} AUTH = null; $('#who').hidden = true; $('#tabAdmin').hidden = true; startAuth(why); }
+const loadGsi = () => new Promise((res, rej) => { if (window.google && google.accounts && google.accounts.id) return res(); const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = () => (window.google && google.accounts && google.accounts.id) ? res() : rej(new Error('gsi')); s.onerror = rej; document.head.appendChild(s); });
+function offlineOk() { const c = readSess(); if (c && c.email && Date.now() - c.ts < OFFLINE_DAYS * 864e5) { AUTH = { email: c.email, role: c.role, token: null }; unlock(); return true; } return false; }
+async function onCred(resp) {
+  lmsg('កំពុងផ្ទៀងផ្ទាត់...');
+  try {
+    AUTH = { token: resp.credential };
+    const j = await authApi('check');
+    if (j.ok) { AUTH = { email: j.email, role: j.role, name: j.name, token: resp.credential }; saveSess(); unlock(); }
+    else { AUTH = null; $('#lout').hidden = false; lmsg(j.error === 'denied' ? `Gmail ${j.email} មិនមានសិទ្ធិចូលប្រើទេ។ សូមទាក់ទង admin។` : 'ការផ្ទៀងផ្ទាត់បរាជ័យ សូមព្យាយាមម្តងទៀត។', 'err'); }
+  } catch (e) { AUTH = null; lmsg('មិនអាចតភ្ជាប់ម៉ាស៊ីនបម្រើបានទេ សូមពិនិត្យអ៊ីនធឺណិត។', 'err'); }
+}
+async function startAuth(note) {
+  if (!AUTH_ON) { unlock(); return; }
+  $('#loginLogo').src = logoSrc(); $('#login').hidden = false; $('#lout').hidden = true; lmsg(note || '');
+  if (!navigator.onLine) { if (!offlineOk()) lmsg('គ្មានអ៊ីនធឺណិត ហើយមិនទាន់មានការចូលពីមុនទេ។', 'err'); return; }
+  try { await loadGsi(); } catch (e) { if (!offlineOk()) lmsg('មិនអាចផ្ទុក Google Sign-In បានទេ។', 'err'); return; }
+  google.accounts.id.initialize({ client_id: AUTH_CFG.clientId, callback: onCred, auto_select: true, cancel_on_tap_outside: false });
+  $('#gbtn').innerHTML = ''; google.accounts.id.renderButton($('#gbtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', width: 280 });
+  google.accounts.id.prompt();
+}
+$('#lout').addEventListener('click', () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} relogin(); });
+$('#logout').addEventListener('click', () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} relogin(); });
+/* admin panel */
+async function renderAdmin() {
+  const m = $('#uMsg'); m.className = 'msg'; m.textContent = 'កំពុងផ្ទុក...';
+  try {
+    const j = await authApi('list'); if (!j.ok) throw j;
+    drawUsers(j.users); m.textContent = '';
+  } catch (e) { adminErr(e); }
+}
+function adminErr(e) {
+  const m = $('#uMsg'); m.className = 'msg err';
+  if (e && e.error === 'expired') { relogin('សម័យចូលផុតកំណត់ សូមចូលម្តងទៀត។'); return; }
+  m.textContent = e && e.error === 'main-admin' ? 'មិនអាចកែ Admin ចម្បងបានទេ។' : e && e.error === 'bad-email' ? 'អ៊ីមែលមិនត្រឹមត្រូវ។' : 'កំហុស៖ ' + (e && e.error || e);
+}
+function drawUsers(us) {
+  $('#uBody').innerHTML = us.map(u => `<tr data-e="${esc(u.email)}"><td>${esc(u.email)}</td><td><select data-u="role"><option value="user" ${u.role === 'user' ? 'selected' : ''}>អ្នកប្រើ</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select></td><td><label><input type="checkbox" data-u="active" ${u.active ? 'checked' : ''}> អនុញ្ញាត</label></td><td><button class="btn red sm" data-u="del">លុប</button></td></tr>`).join('');
+}
+async function userOp(action, payload) { const m = $('#uMsg'); m.className = 'msg'; m.textContent = 'កំពុងរក្សាទុក...'; try { const j = await authApi(action, payload); if (!j.ok) throw j; drawUsers(j.users); m.className = 'msg ok'; m.textContent = '✓ រួចរាល់'; } catch (e) { adminErr(e); renderAdmin(); } }
+$('#u-add').addEventListener('click', () => { const em = $('#u-email').value.trim(); if (!em) return; userOp('upsert', { email: em, role: $('#u-role').value, active: true }); $('#u-email').value = ''; });
+$('#uBody').addEventListener('change', e => { const tr = e.target.closest('tr'); if (!tr || !e.target.dataset.u) return; const role = $('[data-u=role]', tr).value, active = $('[data-u=active]', tr).checked; userOp('upsert', { email: tr.dataset.e, role, active }); });
+$('#uBody').addEventListener('click', e => { if (e.target.dataset.u !== 'del') return; const em = e.target.closest('tr').dataset.e; if (confirm(`លុប ${em} ពីបញ្ជីអនុញ្ញាត?`)) userOp('remove', { email: em }); });
+
 /* ================= PWA install ================= */
 (() => {
   const bar = $('#installBar'); let dp = null;
@@ -774,6 +860,7 @@ $('#g-pull').addEventListener('click', async () => {
   window.__S = () => S; window.__KhCal = KhCal;
   renderSettings();
   $('#saved').textContent = st ? '✓ ទិន្នន័យពីម៉ាស៊ីន' : '';
+  startAuth();
 })();
 </script>
 </body>
