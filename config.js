@@ -1,6 +1,5 @@
-// ការកំណត់ការចូលតាម Gmail — បំពេញតម្លៃទាំងពីរនេះ (មើល SETUP-GMAIL-LOGIN.md)
-// បើទុកទទេ ប្រព័ន្ធនឹងបើកដោយមិនតម្រូវការចូលតាម Gmail។
+// ការកំណត់ការចូលតាមម៉ាស៊ីន — បំពេញ scriptUrl (មើល SETUP-DEVICE-LOGIN.md)
+// បើទុកទទេ ប្រព័ន្ធនឹងបើកដោយមិនតម្រូវការអនុញ្ញាតម៉ាស៊ីន។
 window.HR_AUTH = {
-  clientId: '',   // Google OAuth Client ID  (xxxx.apps.googleusercontent.com)
   scriptUrl: ''   // Apps Script Web App URL (https://script.google.com/macros/s/.../exec)
 };

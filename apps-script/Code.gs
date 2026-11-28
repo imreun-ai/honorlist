@@ -1,73 +1,61 @@
 /**
- * Honor Roll — Gmail allow-list service (Google Apps Script Web App)
+ * Honor Roll — Device allow-list service (Google Apps Script Web App)
+ * ម៉ាស៊ីនណាដែល admin អនុញ្ញាត ទើបអាចចូលប្រើប្រព័ន្ធបាន។
  * 1) បិទភ្ជាប់កូដនេះក្នុង Apps Script (ចាប់ពី Google Sheet: Extensions > Apps Script)
- * 2) ដាក់ CLIENT_ID ខាងក្រោម
+ * 2) ប្តូរ ADMIN_PASSWORD ខាងក្រោម
  * 3) Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone
  */
-const ADMIN_EMAIL = 'imreun.ai@gmail.com';              // admin ចម្បង (អនុញ្ញាតជានិច្ច)
-const CLIENT_ID   = 'PASTE_YOUR_CLIENT_ID.apps.googleusercontent.com';
-const SHEET_NAME  = 'Users';
+const ADMIN_PASSWORD = 'ប្តូរពាក្យសម្ងាត់នេះ';
+const SHEET_NAME = 'Devices';
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(SHEET_NAME);
-  if (!sh) { sh = ss.insertSheet(SHEET_NAME); sh.appendRow(['email', 'role', 'active', 'note']); sh.appendRow([ADMIN_EMAIL, 'admin', true, 'main admin']); }
+  if (!sh) { sh = ss.insertSheet(SHEET_NAME); sh.appendRow(['deviceId', 'name', 'status', 'requested', 'lastSeen']); }
   return sh;
 }
 function all_() {
   const v = sheet_().getDataRange().getValues(); const out = [];
-  for (let i = 1; i < v.length; i++) {
-    const email = String(v[i][0] || '').trim().toLowerCase(); if (!email) continue;
-    out.push({ email, role: String(v[i][1] || 'user').toLowerCase() === 'admin' ? 'admin' : 'user', active: !(v[i][2] === false || String(v[i][2]).toUpperCase() === 'FALSE'), note: v[i][3] || '' });
-  }
+  for (let i = 1; i < v.length; i++) if (v[i][0]) out.push({ deviceId: String(v[i][0]), name: String(v[i][1] || ''), status: String(v[i][2] || 'pending'), requested: String(v[i][3] || ''), lastSeen: String(v[i][4] || '') });
   return out;
 }
-function find_(email) {
-  if (email === ADMIN_EMAIL.toLowerCase()) return { email, role: 'admin', active: true };
-  return all_().find(u => u.email === email) || null;
-}
-function verify_(token) {
-  if (!token) return null;
-  const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token), { muteHttpExceptions: true });
-  if (r.getResponseCode() !== 200) return null;
-  const j = JSON.parse(r.getContentText());
-  if (j.aud !== CLIENT_ID || String(j.email_verified) !== 'true' || !j.email) return null;
-  if (Number(j.exp) * 1000 < Date.now()) return null;
-  return j;
-}
-function rowOf_(email) {
+function rowOf_(id) {
   const v = sheet_().getDataRange().getValues();
-  for (let i = 1; i < v.length; i++) if (String(v[i][0]).trim().toLowerCase() === email) return i + 1;
+  for (let i = 1; i < v.length; i++) if (String(v[i][0]) === id) return i + 1;
   return 0;
 }
+const now_ = () => Utilities.formatDate(new Date(), 'Asia/Phnom_Penh', 'yyyy-MM-dd HH:mm');
+const validId_ = id => /^[A-Za-z0-9-]{8,64}$/.test(String(id || ''));
+
 function doPost(e) {
   let out;
   try {
     const q = JSON.parse(e.postData.contents);
-    const t = verify_(q.token);
-    if (!t) out = { ok: false, error: 'expired' };
-    else {
-      const email = String(t.email).toLowerCase(), u = find_(email);
-      if (q.action === 'check') out = (u && u.active) ? { ok: true, email, role: u.role, name: t.name || '' } : { ok: false, email, error: 'denied' };
-      else if (!u || !u.active || u.role !== 'admin') out = { ok: false, error: 'forbidden' };
-      else if (q.action === 'list') out = { ok: true, users: all_() };
-      else if (q.action === 'upsert') {
-        const target = String(q.email || '').trim().toLowerCase();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(target)) out = { ok: false, error: 'bad-email' };
-        else if (target === ADMIN_EMAIL.toLowerCase()) out = { ok: false, error: 'main-admin' };
-        else {
-          const row = [target, q.role === 'admin' ? 'admin' : 'user', q.active !== false, q.note || ''];
-          const r = rowOf_(target); const sh = sheet_();
-          if (r) sh.getRange(r, 1, 1, 4).setValues([row]); else sh.appendRow(row);
-          out = { ok: true, users: all_() };
-        }
-      } else if (q.action === 'remove') {
-        const target = String(q.email || '').trim().toLowerCase();
-        if (target === ADMIN_EMAIL.toLowerCase()) out = { ok: false, error: 'main-admin' };
-        else { const r = rowOf_(target); if (r) sheet_().deleteRow(r); out = { ok: true, users: all_() }; }
-      } else out = { ok: false, error: 'bad-action' };
+    const a = q.action, sh = sheet_();
+    if (a === 'check' || a === 'request') {
+      if (!validId_(q.deviceId)) return json_({ ok: false, error: 'bad-id' });
+      let r = rowOf_(q.deviceId);
+      if (!r && a === 'request') {
+        sh.appendRow([q.deviceId, String(q.name || '').slice(0, 60), 'pending', now_(), now_()]); r = rowOf_(q.deviceId);
+      }
+      if (!r) out = { ok: true, status: 'unknown' };
+      else { sh.getRange(r, 5).setValue(now_()); const row = sh.getRange(r, 1, 1, 3).getValues()[0]; out = { ok: true, status: String(row[2]), name: String(row[1]) }; }
+    } else {
+      if (String(q.password) !== ADMIN_PASSWORD) { Utilities.sleep(800); return json_({ ok: false, error: 'bad-password' }); }
+      if (a === 'adminLogin') out = { ok: true };
+      else if (a === 'list') out = { ok: true, devices: all_() };
+      else if (a === 'upsert') {
+        if (!validId_(q.deviceId)) return json_({ ok: false, error: 'bad-id' });
+        const st = ['approved', 'pending', 'denied'].indexOf(q.status) >= 0 ? q.status : 'pending';
+        const r = rowOf_(q.deviceId);
+        if (r) { if (q.name !== undefined) sh.getRange(r, 2).setValue(String(q.name).slice(0, 60)); sh.getRange(r, 3).setValue(st); }
+        else sh.appendRow([q.deviceId, String(q.name || '').slice(0, 60), st, now_(), '']);
+        out = { ok: true, devices: all_() };
+      } else if (a === 'remove') { const r = rowOf_(q.deviceId); if (r) sh.deleteRow(r); out = { ok: true, devices: all_() }; }
+      else out = { ok: false, error: 'bad-action' };
     }
   } catch (err) { out = { ok: false, error: String(err) }; }
-  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+  return json_(out);
 }
-function doGet() { return ContentService.createTextOutput('Honor Roll auth service OK'); }
+const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+function doGet() { return ContentService.createTextOutput('Honor Roll device service OK'); }

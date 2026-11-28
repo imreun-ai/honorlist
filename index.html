@@ -194,9 +194,9 @@ table.t input,table.t select{padding:5px 8px}
   <button data-tab="students">២. ថ្នាក់ និងសិស្ស</button>
   <button data-tab="print">៣. ព្រីនតារាង</button>
   <button data-tab="data">៤. ទិន្នន័យ & GitHub</button>
-  <button data-tab="admin" id="tabAdmin" hidden>៥. អ្នកប្រើ (Admin)</button>
+  <button data-tab="admin" id="tabAdmin" hidden>៥. ម៉ាស៊ីន (Admin)</button>
  </nav>
- <span class="who" id="who" hidden><span id="whoMail"></span><button id="logout">ចាកចេញ</button></span>
+ <span class="who" id="who" hidden><span id="whoMail"></span><button id="admLink">🔑 Admin</button><button id="logout" hidden>ចាកចេញ Admin</button></span>
  <span class="saved" id="saved"></span>
 </header>
 
@@ -296,10 +296,10 @@ table.t input,table.t select{padding:5px 8px}
  <!-- ADMIN -->
  <section class="panel" id="p-admin">
   <div class="card">
-   <h2>អ្នកប្រើដែលអនុញ្ញាត (Gmail)</h2>
-   <p class="hint">មានតែ Gmail ក្នុងបញ្ជីនេះទេ ដែលចូលប្រើប្រព័ន្ធបាន។ Admin ចម្បង (imreun.ai@gmail.com) ត្រូវបានអនុញ្ញាតជានិច្ច។</p>
-   <div class="row" style="margin-bottom:12px"><input id="u-email" class="in" style="max-width:280px" type="email" placeholder="name@gmail.com"><select id="u-role" class="in" style="width:140px"><option value="user">អ្នកប្រើ</option><option value="admin">Admin</option></select><button class="btn" id="u-add">+ បន្ថែម Gmail</button></div>
-   <div style="overflow:auto"><table class="t"><thead><tr><th>Gmail</th><th>តួនាទី</th><th>ស្ថានភាព</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div>
+   <h2>ម៉ាស៊ីនដែលអនុញ្ញាត</h2>
+   <p class="hint">ម៉ាស៊ីនដែលស្ថានភាព «អនុញ្ញាត» ទើបចូលប្រើបាន។ ម៉ាស៊ីនថ្មីស្នើសុំសិទ្ធិនឹងបង្ហាញជា «រង់ចាំ»។</p>
+   <div class="row" style="margin-bottom:12px"><button class="btn gold sm" id="selfAdd">អនុញ្ញាតម៉ាស៊ីននេះ</button><button class="btn alt sm" id="devRefresh">ផ្ទុកឡើងវិញ</button></div>
+   <div style="overflow:auto"><table class="t"><thead><tr><th>ឈ្មោះម៉ាស៊ីន</th><th>លេខសម្គាល់</th><th>ស្ថានភាព</th><th>ចូលចុងក្រោយ</th><th></th></tr></thead><tbody id="uBody"></tbody></table></div>
    <div class="msg" id="uMsg"></div>
   </div>
  </section>
@@ -329,8 +329,15 @@ table.t input,table.t select{padding:5px 8px}
  </section>
 </main>
 <div id="login" hidden><div class="lbox"><img id="loginLogo" alt=""><h2>ប្រព័ន្ធព្រីនតារាងកិត្តិយស</h2>
- <p class="hint">សូមចូលដោយប្រើគណនី Gmail ដែលអ្នកគ្រប់គ្រង (admin) បានអនុញ្ញាត</p>
- <div id="gbtn"></div><div class="msg" id="lmsg"></div><button class="btn alt" id="lout" hidden>ប្តូរគណនី Gmail</button></div></div>
+ <p class="hint">ម៉ាស៊ីននេះត្រូវតែទទួលបានការអនុញ្ញាតពី admin ទើបអាចប្រើបាន</p>
+ <div id="reqBox" hidden><label class="f" style="text-align:left">ឈ្មោះម៉ាស៊ីន (ឧ. កុំព្យូទ័រការិយាល័យ)<input id="dev-name" maxlength="60"></label>
+  <button class="btn gold" id="dev-req" style="margin-top:10px;width:100%">ស្នើសុំសិទ្ធិ</button></div>
+ <div class="hint" style="margin-top:10px">លេខសម្គាល់ម៉ាស៊ីន៖ <b id="devId"></b></div>
+ <div class="msg" id="lmsg"></div>
+ <button class="btn alt sm" id="dev-retry" hidden style="margin-top:8px">ពិនិត្យម្តងទៀត</button>
+ <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+ <button class="btn alt sm" id="admToggle">ចូលជា Admin</button>
+ <div id="admBox" hidden style="margin-top:10px"><input id="adm-pw" type="password" class="in" placeholder="ពាក្យសម្ងាត់ Admin"><button class="btn" id="adm-go" style="margin-top:8px;width:100%">ចូល</button></div></div></div>
 <div id="printArea"></div>
 <div id="installBar"><img src="icon-192.png" alt=""><div class="tx" id="installTx"><b>ដំឡើង App តារាងកិត្តិយស</b><br><span id="installSub">ប្រើបានដូច App ធម្មតា ហើយបើកបានលឿន ទោះគ្មានអ៊ីនធឺណិត។</span></div><button class="btn gold" id="installBtn">ដំឡើង App</button><button class="btn alt sm" id="installClose">ពេលក្រោយ</button></div>
 
@@ -770,65 +777,73 @@ $('#g-pull').addEventListener('click', async () => {
   } catch (err) { m.className = 'msg err'; m.textContent = '✗ ' + err.message; }
 });
 
-/* ================= Gmail login (Google Identity + Apps Script allow-list) ================= */
+/* ================= Device allow-list login (Apps Script) ================= */
 const AUTH_CFG = window.HR_AUTH || {};
-const AUTH_ON = !!(AUTH_CFG.clientId && AUTH_CFG.scriptUrl);
-let AUTH = null;
+const AUTH_ON = !!AUTH_CFG.scriptUrl;
+let AUTH = null, pollT = null;
 const SESS_KEY = 'hr_auth', OFFLINE_DAYS = 7;
+const deviceId = () => { try { let d = localStorage.getItem('hr_device'); if (!d) { d = (crypto.randomUUID ? crypto.randomUUID() : uid() + uid() + uid()); localStorage.setItem('hr_device', d); } return d; } catch (e) { return 'tmp-' + uid() + uid(); } };
 const readSess = () => { try { return JSON.parse(localStorage.getItem(SESS_KEY)); } catch (e) { return null; } };
-const saveSess = () => { try { localStorage.setItem(SESS_KEY, JSON.stringify({ email: AUTH.email, role: AUTH.role, ts: Date.now() })); } catch (e) {} };
+const saveSess = () => { try { localStorage.setItem(SESS_KEY, JSON.stringify({ name: AUTH.name, ts: Date.now() })); } catch (e) {} };
 const lmsg = (t, c) => { const m = $('#lmsg'); m.className = 'msg ' + (c || ''); m.textContent = t; };
-async function authApi(action, payload) {
-  const r = await fetch(AUTH_CFG.scriptUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: AUTH && AUTH.token, ...payload }) });
+const admPw = () => { try { return sessionStorage.getItem('hr_adm') || ''; } catch (e) { return ''; } };
+async function api(action, payload) {
+  const r = await fetch(AUTH_CFG.scriptUrl, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, deviceId: deviceId(), ...payload }) });
   return r.json();
 }
 function unlock() {
-  $('#login').hidden = true;
-  if (AUTH_ON && AUTH) { $('#who').hidden = false; $('#whoMail').textContent = AUTH.email + (AUTH.role === 'admin' ? ' (Admin)' : ''); $('#tabAdmin').hidden = AUTH.role !== 'admin'; }
+  clearInterval(pollT); $('#login').hidden = true;
+  if (!AUTH_ON) return;
+  const admin = !!admPw();
+  $('#who').hidden = false; $('#whoMail').textContent = admin ? 'Admin' : (AUTH && AUTH.name) || 'ម៉ាស៊ីន';
+  $('#tabAdmin').hidden = !admin; $('#logout').hidden = !admin; $('#admLink').hidden = admin;
 }
-function relogin(why) { try { localStorage.removeItem(SESS_KEY); } catch (e) {} AUTH = null; $('#who').hidden = true; $('#tabAdmin').hidden = true; startAuth(why); }
-const loadGsi = () => new Promise((res, rej) => { if (window.google && google.accounts && google.accounts.id) return res(); const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.onload = () => (window.google && google.accounts && google.accounts.id) ? res() : rej(new Error('gsi')); s.onerror = rej; document.head.appendChild(s); });
-function offlineOk() { const c = readSess(); if (c && c.email && Date.now() - c.ts < OFFLINE_DAYS * 864e5) { AUTH = { email: c.email, role: c.role, token: null }; unlock(); return true; } return false; }
-async function onCred(resp) {
-  lmsg('កំពុងផ្ទៀងផ្ទាត់...');
-  try {
-    AUTH = { token: resp.credential };
-    const j = await authApi('check');
-    if (j.ok) { AUTH = { email: j.email, role: j.role, name: j.name, token: resp.credential }; saveSess(); unlock(); }
-    else { AUTH = null; $('#lout').hidden = false; lmsg(j.error === 'denied' ? `Gmail ${j.email} មិនមានសិទ្ធិចូលប្រើទេ។ សូមទាក់ទង admin។` : 'ការផ្ទៀងផ្ទាត់បរាជ័យ សូមព្យាយាមម្តងទៀត។', 'err'); }
-  } catch (e) { AUTH = null; lmsg('មិនអាចតភ្ជាប់ម៉ាស៊ីនបម្រើបានទេ សូមពិនិត្យអ៊ីនធឺណិត។', 'err'); }
-}
+function offlineOk() { const c = readSess(); if (c && Date.now() - c.ts < OFFLINE_DAYS * 864e5) { AUTH = { name: c.name }; unlock(); return true; } return false; }
 async function startAuth(note) {
   if (!AUTH_ON) { unlock(); return; }
-  $('#loginLogo').src = logoSrc(); $('#login').hidden = false; $('#lout').hidden = true; lmsg(note || '');
-  if (!navigator.onLine) { if (!offlineOk()) lmsg('គ្មានអ៊ីនធឺណិត ហើយមិនទាន់មានការចូលពីមុនទេ។', 'err'); return; }
-  try { await loadGsi(); } catch (e) { if (!offlineOk()) lmsg('មិនអាចផ្ទុក Google Sign-In បានទេ។', 'err'); return; }
-  google.accounts.id.initialize({ client_id: AUTH_CFG.clientId, callback: onCred, auto_select: true, cancel_on_tap_outside: false });
-  $('#gbtn').innerHTML = ''; google.accounts.id.renderButton($('#gbtn'), { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill', width: 280 });
-  google.accounts.id.prompt();
-}
-$('#lout').addEventListener('click', () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} relogin(); });
-$('#logout').addEventListener('click', () => { try { google.accounts.id.disableAutoSelect(); } catch (e) {} relogin(); });
-/* admin panel */
-async function renderAdmin() {
-  const m = $('#uMsg'); m.className = 'msg'; m.textContent = 'កំពុងផ្ទុក...';
+  if (admPw()) { AUTH = { name: 'Admin' }; unlock(); return; }
+  $('#loginLogo').src = logoSrc(); $('#login').hidden = false; $('#devId').textContent = deviceId().slice(0, 8);
+  $('#reqBox').hidden = true; $('#dev-retry').hidden = true; lmsg(note || '');
+  if (!navigator.onLine) { if (!offlineOk()) lmsg('គ្មានអ៊ីនធឺណិត ហើយម៉ាស៊ីននេះមិនទាន់បានអនុញ្ញាតពីមុនទេ។', 'err'); return; }
   try {
-    const j = await authApi('list'); if (!j.ok) throw j;
-    drawUsers(j.users); m.textContent = '';
-  } catch (e) { adminErr(e); }
+    const j = await api('check');
+    if (j.ok && j.status === 'approved') { AUTH = { name: j.name }; saveSess(); unlock(); }
+    else if (j.ok && j.status === 'pending') { lmsg('បានផ្ញើសំណើរួចហើយ — រង់ចាំ admin អនុញ្ញាត...'); $('#dev-retry').hidden = false; clearInterval(pollT); pollT = setInterval(() => { if (!$('#login').hidden) startAuth(); }, 20000); }
+    else if (j.ok && j.status === 'denied') { lmsg('ម៉ាស៊ីននេះត្រូវបានបដិសេធ។ សូមទាក់ទង admin។', 'err'); }
+    else if (j.ok) { $('#reqBox').hidden = false; lmsg('ម៉ាស៊ីននេះមិនទាន់បានអនុញ្ញាតទេ។ សូមស្នើសុំសិទ្ធិ។'); }
+    else lmsg('កំហុស៖ ' + (j.error || ''), 'err');
+  } catch (e) { if (!offlineOk()) lmsg('មិនអាចតភ្ជាប់ម៉ាស៊ីនបម្រើបានទេ សូមពិនិត្យអ៊ីនធឺណិត។', 'err'); }
 }
-function adminErr(e) {
-  const m = $('#uMsg'); m.className = 'msg err';
-  if (e && e.error === 'expired') { relogin('សម័យចូលផុតកំណត់ សូមចូលម្តងទៀត។'); return; }
-  m.textContent = e && e.error === 'main-admin' ? 'មិនអាចកែ Admin ចម្បងបានទេ។' : e && e.error === 'bad-email' ? 'អ៊ីមែលមិនត្រឹមត្រូវ។' : 'កំហុស៖ ' + (e && e.error || e);
+$('#dev-req').addEventListener('click', async () => {
+  const name = $('#dev-name').value.trim(); if (!name) return lmsg('សូមវាយឈ្មោះម៉ាស៊ីន', 'err');
+  try { const j = await api('request', { name }); if (j.ok) startAuth(); else lmsg('កំហុស៖ ' + j.error, 'err'); } catch (e) { lmsg('មិនអាចតភ្ជាប់បានទេ', 'err'); }
+});
+$('#dev-retry').addEventListener('click', () => startAuth());
+$('#admToggle').addEventListener('click', () => { $('#admBox').hidden = !$('#admBox').hidden; });
+async function adminLogin(pw) {
+  try { sessionStorage.setItem('hr_adm', pw); const j = await api('adminLogin', { password: pw }); if (j.ok) { AUTH = { name: 'Admin' }; unlock(); return true; } sessionStorage.removeItem('hr_adm'); return false; }
+  catch (e) { try { sessionStorage.removeItem('hr_adm'); } catch (_) {} return null; }
 }
-function drawUsers(us) {
-  $('#uBody').innerHTML = us.map(u => `<tr data-e="${esc(u.email)}"><td>${esc(u.email)}</td><td><select data-u="role"><option value="user" ${u.role === 'user' ? 'selected' : ''}>អ្នកប្រើ</option><option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option></select></td><td><label><input type="checkbox" data-u="active" ${u.active ? 'checked' : ''}> អនុញ្ញាត</label></td><td><button class="btn red sm" data-u="del">លុប</button></td></tr>`).join('');
+$('#adm-go').addEventListener('click', async () => { const r = await adminLogin($('#adm-pw').value); if (r === false) lmsg('ពាក្យសម្ងាត់មិនត្រឹមត្រូវ', 'err'); else if (r === null) lmsg('មិនអាចតភ្ជាប់បានទេ', 'err'); $('#adm-pw').value = ''; });
+$('#adm-pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('#adm-go').click(); });
+$('#admLink').addEventListener('click', async () => { const pw = prompt('ពាក្យសម្ងាត់ Admin៖'); if (!pw) return; const r = await adminLogin(pw); if (r === false) alert('ពាក្យសម្ងាត់មិនត្រឹមត្រូវ'); else if (r === null) alert('មិនអាចតភ្ជាប់បានទេ'); });
+$('#logout').addEventListener('click', () => { try { sessionStorage.removeItem('hr_adm'); } catch (e) {} location.reload(); });
+/* admin panel */
+const ago = s => s || '—';
+function drawDevices(ds) {
+  const me = deviceId();
+  $('#uBody').innerHTML = ds.map(d => `<tr data-id="${esc(d.deviceId)}"><td><input class="in" data-u="name" value="${esc(d.name)}" style="min-width:150px"></td><td>${esc(d.deviceId.slice(0, 8))}${d.deviceId === me ? ' <b>(ម៉ាស៊ីននេះ)</b>' : ''}</td><td><select data-u="status"><option value="approved" ${d.status === 'approved' ? 'selected' : ''}>អនុញ្ញាត</option><option value="pending" ${d.status === 'pending' ? 'selected' : ''}>រង់ចាំ</option><option value="denied" ${d.status === 'denied' ? 'selected' : ''}>បដិសេធ</option></select></td><td>${esc(ago(d.lastSeen))}</td><td><button class="btn red sm" data-u="del">លុប</button></td></tr>`).join('') || '<tr><td colspan="5" class="hint">មិនទាន់មានម៉ាស៊ីនទេ</td></tr>';
 }
-async function userOp(action, payload) { const m = $('#uMsg'); m.className = 'msg'; m.textContent = 'កំពុងរក្សាទុក...'; try { const j = await authApi(action, payload); if (!j.ok) throw j; drawUsers(j.users); m.className = 'msg ok'; m.textContent = '✓ រួចរាល់'; } catch (e) { adminErr(e); renderAdmin(); } }
-$('#u-add').addEventListener('click', () => { const em = $('#u-email').value.trim(); if (!em) return; userOp('upsert', { email: em, role: $('#u-role').value, active: true }); $('#u-email').value = ''; });
-$('#uBody').addEventListener('change', e => { const tr = e.target.closest('tr'); if (!tr || !e.target.dataset.u) return; const role = $('[data-u=role]', tr).value, active = $('[data-u=active]', tr).checked; userOp('upsert', { email: tr.dataset.e, role, active }); });
-$('#uBody').addEventListener('click', e => { if (e.target.dataset.u !== 'del') return; const em = e.target.closest('tr').dataset.e; if (confirm(`លុប ${em} ពីបញ្ជីអនុញ្ញាត?`)) userOp('remove', { email: em }); });
+async function devOp(action, payload) {
+  const m = $('#uMsg'); m.className = 'msg'; m.textContent = 'កំពុងរក្សាទុក...';
+  try { const j = await api(action, { password: admPw(), ...payload }); if (!j.ok) throw j; if (j.devices) drawDevices(j.devices); m.className = 'msg ok'; m.textContent = '✓ រួចរាល់'; }
+  catch (e) { m.className = 'msg err'; m.textContent = 'កំហុស៖ ' + (e && e.error || e); }
+}
+const renderAdmin = () => devOp('list', {});
+$('#devRefresh').addEventListener('click', renderAdmin);
+$('#selfAdd').addEventListener('click', () => { const n = prompt('ឈ្មោះម៉ាស៊ីននេះ៖', 'កុំព្យូទ័រ Admin'); if (n) devOp('upsert', { deviceId: deviceId(), name: n, status: 'approved' }); });
+$('#uBody').addEventListener('change', e => { const tr = e.target.closest('tr'); if (!tr || !e.target.dataset.u) return; devOp('upsert', { deviceId: tr.dataset.id, name: $('[data-u=name]', tr).value, status: $('[data-u=status]', tr).value }); });
+$('#uBody').addEventListener('click', e => { if (e.target.dataset.u !== 'del') return; if (confirm('លុបម៉ាស៊ីននេះ?')) devOp('remove', { deviceId: e.target.closest('tr').dataset.id }); });
 
 /* ================= PWA install ================= */
 (() => {
