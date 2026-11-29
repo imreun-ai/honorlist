@@ -174,27 +174,28 @@ table.t input,table.t select{padding:5px 8px}
 .slot6 .ph{position:relative;width:92px;height:114px;flex:none}
 .slot6 .ph.rd{width:108px;height:108px}
 .slot6.big .ph{width:112px;height:138px}.slot6.big .ph.rd{width:128px;height:128px}
-.slot6 .bdg{position:absolute;left:-16px;top:-14px;width:46px;height:52px;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
-.slot6 .bdg svg{width:100%;height:100%;display:block}
+.bdg{position:absolute;left:-16px;top:-14px;width:46px;height:52px;z-index:3;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.bdg svg{width:100%;height:100%;display:block}
 .slot6.big .bdg{width:58px;height:66px;left:-20px;top:-18px}
 .slot6.pos-side .bdg{position:relative;left:auto;top:auto;flex:none}
-.slot6 .pbox{position:absolute;inset:0}
-.slot6 .pin{position:absolute;inset:0;background:#e2e2e8;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Moul';font-size:30px;color:#5b4bc4}
-.slot6 .pin img{width:100%;height:100%;object-fit:cover;display:block}
-.slot6 .pbox.ph1 .pin{border:5px solid;border-image:linear-gradient(135deg,#f6dd86,#b8861e 50%,#f6dd86) 1;padding:3px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
-.slot6 .pbox.ph2 .pin{inset:5px;border-radius:50%}
-.slot6 .pbox.ph2::after{content:'';position:absolute;inset:0;border-radius:50%;border:5px solid #d4a63a;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #ecd48a,0 2px 4px rgba(0,0,0,.25)}
-.slot6 .pbox.ph3 .pin{inset:9px;border-radius:50%}
-.slot6 .pbox.ph3::after{content:'';position:absolute;inset:0;border-radius:50%;border:7px dotted #d4a63a;box-shadow:inset 0 0 0 3px #fff}
-.slot6 .pbox.ph5 .pin{border:3px solid #fff;box-shadow:0 0 0 1px #ccc,0 2px 6px rgba(0,0,0,.3)}
-.slot6 .pbox.phu .pin{inset:8%}
-.slot6 .pbox .ovl{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2}
-.slot6 .nmf{position:relative;flex:1;min-width:0;min-height:68px;display:flex;align-items:center;justify-content:center;padding:8px 22px}
-.slot6 .nmf .nfb{position:absolute;inset:0}
-.slot6 .nmf .nmt{position:relative;z-index:1;width:100%}
-.slot6 .nmf .nm-text{color:#1b3a8c}
-.slot6 .nmf.n4,.slot6 .nmf.n5{padding:8px 30px}
-.slot6 .nmf.n4 .nm-text{color:#3d2700}
+.pbox{position:absolute;inset:0}
+.pin{position:absolute;inset:0;background:#e2e2e8;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Moul';font-size:30px;color:#5b4bc4}
+.pin img{width:100%;height:100%;object-fit:cover;display:block}
+.pbox.ph1 .pin{border:5px solid;border-image:linear-gradient(135deg,#f6dd86,#b8861e 50%,#f6dd86) 1;padding:3px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pbox.ph2 .pin{inset:5px;border-radius:50%}
+.pbox.ph2::after{content:'';position:absolute;inset:0;border-radius:50%;border:5px solid #d4a63a;box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px #ecd48a,0 2px 4px rgba(0,0,0,.25)}
+.pbox.ph3 .pin{inset:9px;border-radius:50%}
+.pbox.ph3::after{content:'';position:absolute;inset:0;border-radius:50%;border:7px dotted #d4a63a;box-shadow:inset 0 0 0 3px #fff}
+.pbox.ph5 .pin{border:3px solid #fff;box-shadow:0 0 0 1px #ccc,0 2px 6px rgba(0,0,0,.3)}
+.pbox.phu .pin{inset:8%}
+.pbox .ovl{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:2}
+.ph{position:relative}
+.nmf{position:relative;flex:1;min-width:0;min-height:68px;display:flex;align-items:center;justify-content:center;padding:8px 22px}
+.nmf .nfb{position:absolute;inset:0}
+.nmf .nmt{position:relative;z-index:1;width:100%}
+.nmf .nm-text{color:#1b3a8c}
+.nmf.n4,.nmf.n5{padding:8px 30px}
+.nmf.n4 .nm-text{color:#3d2700}
 .nfb.n1{border:2px solid #d4b04a;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #d4b04a;background:#fff}
 .nfb.n2{border:3px solid #f0a020;background:#fff}
 .nfb .nc{position:absolute;width:26px;height:26px}
@@ -206,9 +207,9 @@ table.t input,table.t select{padding:5px 8px}
 .nfb.n6 i{position:absolute;width:16px;height:16px;border:2px solid #c9a24a;border-radius:50%;background:#fff}
 .nfb.n6 i.tl{left:-7px;top:-7px}.nfb.n6 i.tr{right:-7px;top:-7px}.nfb.n6 i.bl{left:-7px;bottom:-7px}.nfb.n6 i.br{right:-7px;bottom:-7px}
 .nfb.n8{border:3px solid #6b6b6b;border-radius:48% 52% 50% 50%/55% 52% 48% 45%;background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #bbb}
-.slot6 .nmf .kd{position:absolute;bottom:-2px;z-index:2}.slot6 .nmf .kd.l{left:-8px}.slot6 .nmf .kd.r{right:-8px}
-.slot6 .nmf .kd svg{width:30px;height:56px;display:block}
-.slot6 .nmf.n8{padding:8px 34px}
+.nmf .kd{position:absolute;bottom:-2px;z-index:2}.nmf .kd.l{left:-8px}.nmf .kd.r{right:-8px}
+.nmf .kd svg{width:30px;height:56px;display:block}
+.nmf.n8{padding:8px 34px}
 /* design panel */
 .hdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
 .hditem{border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:center;overflow:hidden}
@@ -387,7 +388,7 @@ table.t input,table.t select{padding:5px 8px}
   </div>
   <div class="card" id="hdCard">
    <h2>រចនាតារាង</h2>
-   <p class="hint" style="margin:0 0 10px">ចំណងជើង ពុម្ពអក្សរ និងស៊ុមទំព័រ ប្រើបានលើគំរូ ១–៤ និង ៦។ ស៊ុមឈ្មោះ ស៊ុមរូបថត និងស៊ុមលេខចំណាត់ថ្នាក់ ប្រើក្នុង «គំរូ ៦» (ជ្រើសហើយនឹងប្តូរទៅគំរូ ៦ ស្វ័យប្រវត្តិ)។</p>
+   <p class="hint" style="margin:0 0 10px">ការជ្រើសទាំងនេះប្រើបានលើគ្រប់គំរូ (គំរូ ៥ មិនប្តូរស៊ុមទំព័រ)។ «ស៊ុមរូបថត» មានអត្ថន័យតែក្នុងគំរូដែលមានរូបថត (គំរូ ៣ និង ៦)។ ជ្រើស «តាមគំរូ» ដើម្បីត្រឡប់ទៅរូបរាងដើម។</p>
    <div class="chips" id="hdTabs"></div>
    <div id="hdPos" hidden><div class="hint" style="margin-top:10px">ទីតាំងស៊ុមលេខ</div><div class="seg"><button data-v="on">លើរូបថត</button><button data-v="side">ក្បែររូបថត</button></div></div>
    <div id="hdUp" hidden style="margin-top:10px"><label class="btn alt sm" style="display:inline-block;cursor:pointer">📁 បញ្ចូលស៊ុមផ្ទាល់ខ្លួន (រូបភាព)<input type="file" accept="image/*" hidden id="hdUpFile"></label></div>
@@ -808,17 +809,17 @@ const bannerSvg = `<svg viewBox="0 0 480 100" preserveAspectRatio="none" style="
 const octSvg = (n) => `<svg viewBox="0 0 64 64"><polygon points="20,2 44,2 62,20 62,44 44,62 20,62 2,44 2,20" fill="#fff" stroke="#92d050" stroke-width="3"/><text x="32" y="44" text-anchor="middle" font-family="Battambang,Arial,sans-serif" font-weight="700" font-size="36" fill="#00a651">${kn(n)}</text></svg>`;
 
 /* ===== honor design ===== */
-const HD_DEF = { titleStyle: 'auto', titleFont: 'auto', pageFrame: 'auto', nameFrame: 'n4', photoFrame: 'ph1', badge: 'b2', badgePos: 'on', pageImg: '', nameImg: '', photoImg: '' };
+const HD_DEF = { v: 2, titleStyle: 'auto', titleFont: 'auto', pageFrame: 'auto', nameFrame: 'auto', photoFrame: 'auto', badge: 'auto', badgePos: 'on', pageImg: '', nameImg: '', photoImg: '' };
 const hdv = () => S.settings.hd || HD_DEF;
-const fixHd = () => { S.settings.hd = Object.assign({}, HD_DEF, S.settings.hd || {}); };
+const fixHd = () => { const o = S.settings.hd || {}; const h = Object.assign({}, HD_DEF, o); if (!o.v) { h.nameFrame = 'auto'; h.photoFrame = 'auto'; h.badge = 'auto'; h.v = 2; } S.settings.hd = h; };
 const FRAME_FILES = { i1: 'green', i2: 'blue', i3: 'gold', i4: 'goldring', i5: 'bluelace', i6: 'goldflora', i7: 'orange' };
 const frameUrl = id => `assets/frames/${FRAME_FILES[id]}.jpg`;
 const HD_TITLES = [['auto', 'តាមគំរូ'], ['plain', 'អក្សរធម្មតា'], ['rainbow', 'ពណ៌ចម្រុះ'], ['arch', 'ចំណងជើងកោង'], ['frame', 'ស៊ុមក្រាំង']];
 const HD_FONTS = [['auto', 'តាមគំរូ'], ['Moul', 'Moul'], ['Koulen', 'Koulen'], ['Hanuman', 'Hanuman'], ['Kantumruy Pro', 'Kantumruy Pro'], ['Suwannaphum', 'Suwannaphum']];
 const HD_PAGES = [['auto', 'តាមគំរូ'], ['p1', 'ស៊ុមទី១'], ['p2', 'borderFrame02'], ['p3', 'ផ្កាចាន់'], ['p4', 'ស៊ុមទ្វេ'], ['p0', 'គ្មានស៊ុម'], ['i1', 'ក្បាច់បៃតង'], ['i2', 'ក្បាច់ខៀវ'], ['i3', 'ក្បាច់មាស'], ['i4', 'រង្វង់មាស'], ['i5', 'ក្បាច់ខៀវម៉ដ្ឋ'], ['i6', 'ក្បាច់ផ្កាមាស'], ['i7', 'ក្បាច់ទឹកក្រូច'], ['pu', 'ផ្ទាល់ខ្លួន']];
-const HD_NAMES = [['n8', 'ស៊ុមកូនក្មេង'], ['n2', 'ក្បាច់ខ្មែរ១'], ['n3', 'ក្បាច់ខ្មែរ២'], ['n4', 'Gold frame name'], ['n5', 'White Ribbon'], ['n6', 'ស៊ុមផ្កា'], ['n1', 'ស៊ុមធម្មតា'], ['n7', 'ស៊ុមក្រាំង'], ['n0', 'គ្មានស៊ុម'], ['nu', 'ផ្ទាល់ខ្លួន']];
-const HD_PHOTOS = [['ph1', 'ស៊ុមមាសបួនជ្រុង'], ['ph2', 'ស៊ុមមាស'], ['ph3', 'ស៊ុមផ្កាមូល'], ['ph5', 'ស៊ុមស'], ['ph0', 'គ្មានស៊ុម'], ['phu', 'ផ្ទាល់ខ្លួន']];
-const HD_BADGES = [['b1', 'ផ្កាមូល'], ['b2', 'រង្វង់មាស'], ['b3', 'មេដាយ'], ['b4', 'ស្លឹកជ័យ'], ['b5', 'ត្រាមាស'], ['b6', 'លេខសាមញ្ញ']];
+const HD_NAMES = [['auto', 'តាមគំរូ'], ['n8', 'ស៊ុមកូនក្មេង'], ['n2', 'ក្បាច់ខ្មែរ១'], ['n3', 'ក្បាច់ខ្មែរ២'], ['n4', 'Gold frame name'], ['n5', 'White Ribbon'], ['n6', 'ស៊ុមផ្កា'], ['n1', 'ស៊ុមធម្មតា'], ['n7', 'ស៊ុមក្រាំង'], ['n0', 'គ្មានស៊ុម'], ['nu', 'ផ្ទាល់ខ្លួន']];
+const HD_PHOTOS = [['auto', 'តាមគំរូ'], ['ph1', 'ស៊ុមមាសបួនជ្រុង'], ['ph2', 'ស៊ុមមាស'], ['ph3', 'ស៊ុមផ្កាមូល'], ['ph5', 'ស៊ុមស'], ['ph0', 'គ្មានស៊ុម'], ['phu', 'ផ្ទាល់ខ្លួន']];
+const HD_BADGES = [['auto', 'តាមគំរូ'], ['b1', 'ផ្កាមូល'], ['b2', 'រង្វង់មាស'], ['b3', 'មេដាយ'], ['b4', 'ស្លឹកជ័យ'], ['b5', 'ត្រាមាស'], ['b6', 'លេខសាមញ្ញ']];
 const MAROON = '#8c1d40';
 function ornFrameHtml() {
   const fan = `<svg viewBox="0 0 84 24"><path d="M4 22Q10 10 24 12Q28 2 42 2Q56 2 60 12Q74 10 80 22Q62 16 42 20Q22 16 4 22Z" fill="url(#gold)" stroke="#9a6f12" stroke-width=".8"/><circle cx="42" cy="11" r="3" fill="#fff6c8" stroke="#9a6f12" stroke-width=".6"/></svg>`;
@@ -877,23 +878,30 @@ function nameFrameBg(id) {
   if (id === 'nu') return `<div class="nfb" style="background:url(${hd.nameImg}) 0 0/100% 100% no-repeat"></div>`;
   return `<div class="nfb ${id}"></div>`;
 }
+
+const ov = () => { const h = hdv(); return { nf: h.nameFrame !== 'auto' && !(h.nameFrame === 'nu' && !h.nameImg) ? h.nameFrame : null, bd: h.badge !== 'auto' ? h.badge : null, pf: h.photoFrame !== 'auto' && !(h.photoFrame === 'phu' && !h.photoImg) ? h.photoFrame : null }; };
+const bdEl = (r, w) => `<div class="bdg2" style="width:${w}px;height:${Math.round(w * 1.12)}px;position:relative;z-index:3;flex:none">${badgeSvg(hdv().badge, r)}</div>`;
+const nmFrame = (list, base, w, nf) => `<div class="nmf ${nf}" style="width:${w}px;max-width:100%;flex:none;min-height:60px">${nameFrameBg(nf)}<div class="nmt">${nameHtml(list, base) || '&nbsp;'}</div></div>`;
 function slot6Html(r, list, isBig) {
   const hd = hdv(), s = list[0];
-  let nf = hd.nameFrame; if (nf === 'nu' && !hd.nameImg) nf = 'n1';
-  const pf = (hd.photoFrame === 'phu' && !hd.photoImg) ? 'ph1' : hd.photoFrame;
-  const rd = ['ph2', 'ph3'].includes(pf), badge = `<div class="bdg">${badgeSvg(hd.badge, r)}</div>`;
+  let nf = hd.nameFrame === 'auto' ? 'n4' : hd.nameFrame; if (nf === 'nu' && !hd.nameImg) nf = 'n1';
+  const pf = hd.photoFrame === 'auto' || (hd.photoFrame === 'phu' && !hd.photoImg) ? 'ph1' : hd.photoFrame;
+  const rd = ['ph2', 'ph3'].includes(pf), badge = `<div class="bdg">${badgeSvg(hd.badge === 'auto' ? 'b2' : hd.badge, r)}</div>`;
   return `<div class="slot6${isBig ? ' big' : ''} pos-${hd.badgePos === 'side' ? 'side' : 'on'}">${hd.badgePos === 'side' ? badge : ''}<div class="ph${rd ? ' rd' : ''}">${photoBox(s, pf)}${hd.badgePos === 'side' ? '' : badge}</div><div class="nmf ${nf}">${nameFrameBg(nf)}<div class="nmt">${nameHtml(list, isBig ? 25 : 21) || '&nbsp;'}</div></div></div>`;
 }
 function slotHtml(tpl, r, list, isBig, side) {
-  if (tpl === 't5') return isBig
-    ? `<div class="slot5b"><div class="sun">${sunSvg}<span class="n1">${kn(r)}</span></div><div class="ban">${bannerSvg}<div class="bt">${nameHtml(list, 30) || '&nbsp;'}</div></div></div>`
-    : `<div class="slot5 ${side || 'l'}"><div class="oct">${octSvg(r)}</div><div class="scroll">${nameHtml(list, 23) || '&nbsp;'}</div></div>`;
+  if (tpl === 't5') { const o5 = ov(); return isBig
+    ? `<div class="slot5b">${o5.bd ? `<div class="sun" style="display:flex;align-items:flex-end">${bdEl(r, 76)}</div>` : `<div class="sun">${sunSvg}<span class="n1">${kn(r)}</span></div>`}${o5.nf ? `<div style="margin-top:4px">${nmFrame(list, 28, 440, o5.nf)}</div>` : `<div class="ban">${bannerSvg}<div class="bt">${nameHtml(list, 30) || '&nbsp;'}</div></div>`}</div>`
+    : `<div class="slot5 ${side || 'l'}"><div class="oct">${o5.bd ? badgeSvg(hdv().badge, r) : octSvg(r)}</div>${o5.nf ? nmFrame(list, 22, 330, o5.nf) : `<div class="scroll">${nameHtml(list, 23) || '&nbsp;'}</div>`}</div>`; }
   if (tpl === 't6') return slot6Html(r, list, isBig);
   const col = RANKCOL[r], big = isBig ? ' big' : '';
-  if (tpl === 't1') return `<div class="slot1${big}"><div class="wr">${r === 1 ? crown : ''}${wreathSvg()}<div class="num" style="color:${col}">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`;
+  const o = ov();
+  if (tpl === 't1') return `<div class="slot1${big}">${o.bd ? `<div class="wr2">${bdEl(r, isBig ? 76 : 62)}</div>` : `<div class="wr">${r === 1 ? crown : ''}${wreathSvg()}<div class="num" style="color:${col}">${kn(r)}</div></div>`}<div class="rib"${o.nf || o.bd ? ' style="margin-top:4px"' : ''}>${o.nf ? nmFrame(list, 19, 260, o.nf) : `<div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div>`}</div></div>`;
+  if (tpl === 't2' && (o.bd || o.nf)) return `<div class="slot2${big}">${o.bd ? `<div style="margin-bottom:-4px;position:relative;z-index:2">${bdEl(r, 52)}</div>` : medalSvg(r, col)}${o.nf ? nmFrame(list, 23, 310, o.nf) : `<div class="cloud"><span class="kid g">${kidSvg(true)}</span><span class="kid b">${kidSvg(false)}</span>${nameHtml(list, 25) || '&nbsp;'}</div>`}</div>`;
   if (tpl === 't2') return `<div class="slot2${big}">${medalSvg(r, col)}<div class="cloud"><span class="kid g">${kidSvg(true)}</span><span class="kid b">${kidSvg(false)}</span>${nameHtml(list, 25) || '&nbsp;'}</div></div>`;
+  if (tpl === 't3' && (o.bd || o.nf || o.pf)) { const s = list[0], rd = ['ph2', 'ph3'].includes(o.pf); return `<div class="slot3"><div class="ph${rd ? ' rd' : ''}" style="width:${rd ? 100 : 84}px;height:${rd ? 100 : 100}px;flex:none">${o.pf ? photoBox(s, o.pf) : `<div class="fr" style="width:100%;height:100%"><div class="in2">${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div></div>`}<div style="position:absolute;right:-26px;top:28px">${o.bd ? bdEl(r, 40) : `<div class="md" style="position:static">${kn(r)}</div>`}</div></div><div class="rib" style="margin-top:8px">${o.nf ? nmFrame(list, 19, 300, o.nf) : `<div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div>`}</div></div>`; }
   if (tpl === 't3') { const s = list[0]; return `<div class="slot3"><div class="fr"><div class="in2">${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div><div class="md">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`; }
-  return `<div class="slot4"><div class="n" style="color:${col}">${kn(r)}</div><div class="box">${nameHtml(list, 27) || '&nbsp;'}</div></div>`;
+  return `<div class="slot4">${o.bd ? bdEl(r, 54) : `<div class="n" style="color:${col}">${kn(r)}</div>`}${o.nf ? nmFrame(list, 25, 290, o.nf) : `<div class="box">${nameHtml(list, 27) || '&nbsp;'}</div>`}</div>`;
 }
 function sheetHtml(cls, tpl, dateIso) {
   const st = S.settings, di = KhCal.info(dateIso || st.date);
@@ -905,7 +913,8 @@ function sheetHtml(cls, tpl, dateIso) {
   const rest = entries.slice(), rows = [];
   if (ones === 1) rows.push([one(rest.shift())]);
   while (rest.length) rows.push(rest.splice(0, 2).map((e, i) => one(e, i)));
-  const zk = Math.min(1, 3.1 / rows.length).toFixed(2);
+  const ovr = tpl !== 't6' && tpl !== 't5' && (hdv().nameFrame !== 'auto' || hdv().photoFrame !== 'auto' || hdv().badge !== 'auto');
+  const zk = (Math.min(1, 3.1 / rows.length) * (ovr ? 0.86 : 1)).toFixed(2);
   const bodyHtml = rows.map(r => `<div class="prow" style="zoom:${zk}">${r.join('')}</div>`).join('');
   const corners = ['tl', 'tr', 'bl', 'br'].map(c => `<svg class="corner ${c}"><use href="#corner"/></svg>`).join('');
   let deco = (tpl === 't2') ? `<div class="frame"></div>` + corners : (tpl === 't3') ? `<div class="frame thin"></div>` + corners : corners + `<div class="bar h t"></div><div class="bar h b"></div><div class="bar v l"></div><div class="bar v r"></div>`;
@@ -966,9 +975,9 @@ function drawHd() {
   if (hdTab === 'title') { key = 'titleStyle'; items = HD_TITLES.map(([id, n]) => [id, n, hdPv(`<div class="sheet" style="width:560px;height:86px;overflow:visible"><div class="title" style="top:${id === 'frame' ? 12 : 0}px;font-size:42px">${titleInner(id === 'auto' ? 'plain' : id, hd.titleFont)}</div></div>`, 560, 86, 0.3)]); }
   else if (hdTab === 'font') { key = 'titleFont'; items = HD_FONTS.map(([id, n]) => [id, n, `<div style="text-align:center;line-height:1.5"><div style="font-family:'${id === 'auto' ? 'Moul' : id}',Battambang;font-weight:${['Hanuman', 'Kantumruy Pro', 'Suwannaphum'].includes(id) ? 700 : 400};font-size:20px;color:#1b2a6b">តារាងកិត្តិយស</div><div style="font-family:'${id === 'auto' ? 'Moul' : id}',Battambang;font-weight:700;font-size:13px;color:#1b2a6b">សាន់ អាសាក់</div></div>`]); }
   else if (hdTab === 'page') { key = 'pageFrame'; items = HD_PAGES.filter(([id]) => id !== 'pu' || hd.pageImg).map(([id, n]) => [id, n, id === 'auto' ? `<span class="hint">ស៊ុមតាមគំរូ</span>` : hdPv(sheetMini(pfHtml(id)), 794, 1123, 0.12)]); }
-  else if (hdTab === 'name') { key = 'nameFrame'; items = HD_NAMES.filter(([id]) => id !== 'nu' || hd.nameImg).map(([id, n]) => [id, n, hdPv(`<div class="slot6" style="width:230px;padding:0"><div class="nmf ${id}" style="min-height:72px">${nameFrameBg(id)}<div class="nmt"><div class="nm-text" style="font-size:22px;text-align:center;font-weight:700">ឈ្មោះសិស្ស</div></div></div></div>`, 230, 72, 0.6)]); }
-  else if (hdTab === 'photo') { key = 'photoFrame'; items = HD_PHOTOS.filter(([id]) => id !== 'phu' || hd.photoImg).map(([id, n]) => [id, n, hdPv(`<div class="slot6" style="width:120px;padding:0"><div class="ph${['ph2', 'ph3'].includes(id) ? ' rd' : ''}">${photoBox({ name: '', photo: '' }, id)}</div></div>`, 120, 118, 0.7)]); }
-  else { key = 'badge'; items = HD_BADGES.map(([id, n]) => [id, n, `<div style="width:48px;height:54px">${badgeSvg(id, 2)}</div>`]); }
+  else if (hdTab === 'name') { key = 'nameFrame'; items = HD_NAMES.filter(([id]) => id !== 'nu' || hd.nameImg).map(([id, n]) => id === 'auto' ? [id, n, '<span class="hint">តាមគំរូ</span>'] : [id, n, hdPv(`<div class="slot6" style="width:230px;padding:0"><div class="nmf ${id}" style="min-height:72px">${nameFrameBg(id)}<div class="nmt"><div class="nm-text" style="font-size:22px;text-align:center;font-weight:700">ឈ្មោះសិស្ស</div></div></div></div>`, 230, 72, 0.6)]); }
+  else if (hdTab === 'photo') { key = 'photoFrame'; items = HD_PHOTOS.filter(([id]) => id !== 'phu' || hd.photoImg).map(([id, n]) => id === 'auto' ? [id, n, '<span class="hint">តាមគំរូ</span>'] : [id, n, hdPv(`<div class="slot6" style="width:120px;padding:0"><div class="ph${['ph2', 'ph3'].includes(id) ? ' rd' : ''}">${photoBox({ name: '', photo: '' }, id)}</div></div>`, 120, 118, 0.7)]); }
+  else { key = 'badge'; items = HD_BADGES.map(([id, n]) => id === 'auto' ? [id, n, '<span class="hint">តាមគំរូ</span>'] : [id, n, `<div style="width:48px;height:54px">${badgeSvg(id, 2)}</div>`]); }
   $('#hdTabs').innerHTML = HD_TABS.map(([k, n]) => `<button class="chip ${k === hdTab ? 'on' : ''}" data-t="${k}">${n}</button>`).join('');
   $('#hdPos').hidden = hdTab !== 'badge';
   $$('#hdPos button').forEach(b => b.classList.toggle('on', b.dataset.v === hd.badgePos));
@@ -980,16 +989,15 @@ $('#hdTabs').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#hdGrid').addEventListener('click', e => {
   const c = e.target.closest('.hditem'); if (!c) return; const key = $('#hdGrid').dataset.key;
   fixHd(); S.settings.hd[key] = c.dataset.id;
-  if (['nameFrame', 'photoFrame', 'badge'].includes(key)) S.settings.template = 't6';
   save(); drawPrint();
 });
-$('#hdPos').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; fixHd(); S.settings.hd.badgePos = b.dataset.v; S.settings.template = 't6'; save(); drawPrint(); });
+$('#hdPos').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; fixHd(); S.settings.hd.badgePos = b.dataset.v; save(); drawPrint(); });
 $('#hdUpFile').addEventListener('change', async e => {
   const f = e.target.files[0]; if (!f) return; fixHd();
   const img = await resizeImage(f, 1600, 'image/png');
   if (hdTab === 'page') { S.settings.hd.pageImg = img; S.settings.hd.pageFrame = 'pu'; }
-  else if (hdTab === 'name') { S.settings.hd.nameImg = img; S.settings.hd.nameFrame = 'nu'; S.settings.template = 't6'; }
-  else if (hdTab === 'photo') { S.settings.hd.photoImg = img; S.settings.hd.photoFrame = 'phu'; S.settings.template = 't6'; }
+  else if (hdTab === 'name') { S.settings.hd.nameImg = img; S.settings.hd.nameFrame = 'nu'; }
+  else if (hdTab === 'photo') { S.settings.hd.photoImg = img; S.settings.hd.photoFrame = 'phu'; }
   e.target.value = ''; save(); drawPrint();
 });
 $('#tplGrid').addEventListener('click', e => { const c = e.target.closest('.tplcard'); if (!c) return; S.settings.template = c.dataset.id; save(); drawPrint(); });
