@@ -170,9 +170,10 @@ table.t input,table.t select{padding:5px 8px}
 .cert .c-body .r{color:#e8261a}
 .cert .c-body .n{font-weight:400}
 .cert .c-fl,.cert .c-fr{position:absolute;text-align:center;font-weight:700;font-size:16px;line-height:1.75}
-.cert .c-fl{left:150px;width:300px;bottom:86px}.cert .c-fr{right:100px;width:520px;bottom:86px;white-space:nowrap;font-size:15px}
+.cert .c-fl{left:150px;width:300px;bottom:86px}.cert .c-fr{right:64px;width:520px;bottom:86px;white-space:nowrap;font-size:15px}
 .cert .c-fl .t,.cert .c-fr .t{font-family:'Moul';font-size:17px;margin-top:6px}
 .cert .c-fl .sp,.cert .c-fr .sp{height:80px}
+.cert .c-fr .tn{font-family:'Khmer OS Muol','Moul','Battambang',serif;font-weight:400;font-size:17px;text-align:right;padding-right:84px}
 @media (max-width:700px){.sheet-wrap{overflow:auto}}
 @page{size:A4 portrait;margin:0}
 @media print{
@@ -875,7 +876,7 @@ function certHtml(stu, cls) {
     <span class="n">បណ្ណសរសើរនេះចេញជូនសាមីខ្លួនយកទៅប្រើប្រាស់តាមការដែលអាចប្រើប្រាស់បាន។</span>
    </div>
    <div class="c-fl"><div>បានឃើញ និងឯកភាព</div><div class="t">នាយកសាលា</div><div class="sp"></div><div>${esc(st.director)}</div></div>
-   <div class="c-fr"><div>${esc(di.lunarLine)}</div><div>${esc(st.place)} ត្រូវនឹង${esc(di.solarText)}</div><div class="t">គ្រូមុខវិជ្ជា</div><div class="sp"></div><div>${esc(teacherOf())}</div></div>
+   <div class="c-fr"><div>${esc(di.lunarLine)}</div><div>${esc(st.place)} ត្រូវនឹង${esc(di.solarText)}</div><div class="t">គ្រូមុខវិជ្ជា</div><div class="sp"></div><div class="tn">${esc(teacherOf())}</div></div>
   </div>`;
 }
 function ctClass() { const v = $('#ct-class').value; return S.classes.find(c => c.id === v) || null; }
