@@ -210,6 +210,8 @@ table.t input,table.t select{padding:5px 8px}
 .nmf .kd{position:absolute;bottom:-2px;z-index:2}.nmf .kd.l{left:-8px}.nmf .kd.r{right:-8px}
 .nmf .kd svg{width:30px;height:56px;display:block}
 .nmf.n8{padding:8px 34px}
+#pv [data-sid]{cursor:pointer}
+#pv [data-sid]:hover{outline:3px solid #5b4fd0;outline-offset:-3px}
 /* design panel */
 .hdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
 .hditem{border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;text-align:center;overflow:hidden}
@@ -421,6 +423,7 @@ table.t input,table.t select{padding:5px 8px}
   </div>
   <div class="card">
    <div class="row" style="margin-bottom:10px"><h2 style="margin:0">មើលជាមុន</h2><button class="btn gold" id="doPrint" style="margin-left:auto">🖨 ព្រីន / រក្សាទុកជា PDF</button></div>
+   <p class="hint" style="margin:0 0 8px">💡 គំរូ ៣ និងគំរូ ៦ មានរូបថត — ចុចលើរូបក្នុងតារាងខាងក្រោម ដើម្បីបញ្ចូល/ប្តូររូបថតសិស្សផ្ទាល់។</p>
    <div class="preview"><div class="pv" id="pv"></div></div>
    <p class="hint">នៅពេលព្រីន សូមជ្រើស «ទំហំ A4», «គ្មានរឹម (Margins: None)» និងបើក «Background graphics»។</p>
   </div>
@@ -889,7 +892,7 @@ function badgeSvg(k, n) {
 function photoBox(s, f) {
   const hd = hdv(); if (f === 'phu' && !hd.photoImg) f = 'ph1';
   const inner = s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name || ''))) : '';
-  return `<div class="pbox ${f}"><div class="pin">${inner}</div>${f === 'phu' ? `<img class="ovl" src="${hd.photoImg}">` : ''}</div>`;
+  return `<div class="pbox ${f}"><div class="pin"${s && s.id ? ` data-sid="${s.id}"` : ''}>${inner}</div>${f === 'phu' ? `<img class="ovl" src="${hd.photoImg}">` : ''}</div>`;
 }
 function nameFrameBg(id) {
   const hd = hdv(), c4 = ['tl', 'tr', 'bl', 'br'].map(c => `<svg class="nc ${c}"><use href="#corner"/></svg>`).join('');
@@ -922,8 +925,8 @@ function slotHtml(tpl, r, list, isBig, side) {
   if (tpl === 't1') return `<div class="slot1${big}">${o.bd ? `<div class="wr2">${bdEl(r, isBig ? 76 : 62)}</div>` : `<div class="wr">${r === 1 ? crown : ''}${wreathSvg()}<div class="num" style="color:${col}">${kn(r)}</div></div>`}<div class="rib"${o.nf || o.bd ? ' style="margin-top:4px"' : ''}>${o.nf ? nmFrame(list, 19, 260, o.nf) : `<div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div>`}</div></div>`;
   if (tpl === 't2' && (o.bd || o.nf)) return `<div class="slot2${big}">${o.bd ? `<div style="margin-bottom:-4px;position:relative;z-index:2">${bdEl(r, 52)}</div>` : medalSvg(r, col)}${o.nf ? nmFrame(list, 23, 310, o.nf) : `<div class="cloud"><span class="kid g">${kidSvg(true)}</span><span class="kid b">${kidSvg(false)}</span>${nameHtml(list, 25) || '&nbsp;'}</div>`}</div>`;
   if (tpl === 't2') return `<div class="slot2${big}">${medalSvg(r, col)}<div class="cloud"><span class="kid g">${kidSvg(true)}</span><span class="kid b">${kidSvg(false)}</span>${nameHtml(list, 25) || '&nbsp;'}</div></div>`;
-  if (tpl === 't3' && (o.bd || o.nf || o.pf)) { const s = list[0], rd = ['ph2', 'ph3'].includes(o.pf); return `<div class="slot3"><div class="ph${rd ? ' rd' : ''}" style="width:${rd ? 100 : 84}px;height:${rd ? 100 : 100}px;flex:none">${o.pf ? photoBox(s, o.pf) : `<div class="fr" style="width:100%;height:100%"><div class="in2">${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div></div>`}<div style="position:absolute;right:-26px;top:28px">${o.bd ? bdEl(r, 40) : `<div class="md" style="position:static">${kn(r)}</div>`}</div></div><div class="rib" style="margin-top:8px">${o.nf ? nmFrame(list, 19, 300, o.nf) : `<div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div>`}</div></div>`; }
-  if (tpl === 't3') { const s = list[0]; return `<div class="slot3"><div class="fr"><div class="in2">${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div><div class="md">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`; }
+  if (tpl === 't3' && (o.bd || o.nf || o.pf)) { const s = list[0], rd = ['ph2', 'ph3'].includes(o.pf); return `<div class="slot3"><div class="ph${rd ? ' rd' : ''}" style="width:${rd ? 100 : 84}px;height:${rd ? 100 : 100}px;flex:none">${o.pf ? photoBox(s, o.pf) : `<div class="fr" style="width:100%;height:100%"><div class="in2"${s ? ` data-sid="${s.id}"` : ''}>${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div></div>`}<div style="position:absolute;right:-26px;top:28px">${o.bd ? bdEl(r, 40) : `<div class="md" style="position:static">${kn(r)}</div>`}</div></div><div class="rib" style="margin-top:8px">${o.nf ? nmFrame(list, 19, 300, o.nf) : `<div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div>`}</div></div>`; }
+  if (tpl === 't3') { const s = list[0]; return `<div class="slot3"><div class="fr"><div class="in2"${s ? ` data-sid="${s.id}"` : ''}>${s ? (s.photo ? `<img src="${s.photo}">` : esc(initials(s.name))) : ''}</div><div class="md">${kn(r)}</div></div><div class="rib"><div class="ribbon">${nameHtml(list, 17) || '&nbsp;'}</div></div></div>`; }
   return `<div class="slot4">${o.bd ? bdEl(r, 54) : `<div class="n" style="color:${col}">${kn(r)}</div>`}${o.nf ? nmFrame(list, 25, 290, o.nf) : `<div class="box">${nameHtml(list, 27) || '&nbsp;'}</div>`}</div>`;
 }
 function sheetHtml(cls, tpl, dateIso) {
@@ -1022,6 +1025,11 @@ $('#hdUpFile').addEventListener('change', async e => {
   else if (hdTab === 'name') { S.settings.hd.nameImg = img; S.settings.hd.nameFrame = 'nu'; }
   else if (hdTab === 'photo') { S.settings.hd.photoImg = img; S.settings.hd.photoFrame = 'phu'; }
   e.target.value = ''; save(); drawPrint();
+});
+$('#pv').addEventListener('click', e => {
+  const t = e.target.closest('[data-sid]'); if (!t) return; const st = S.students.find(x => x.id === t.dataset.sid); if (!st) return;
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = async () => { if (inp.files[0]) { st.photo = await resizeImage(inp.files[0], 360); save(); drawPrint(); } }; inp.click();
 });
 $('#tplGrid').addEventListener('click', e => { const c = e.target.closest('.tplcard'); if (!c) return; S.settings.template = c.dataset.id; save(); drawPrint(); });
 $('#pr-class').addEventListener('change', e => { S.printClass = e.target.value; drawPrint(); });
