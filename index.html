@@ -283,13 +283,13 @@ table.t input,table.t select{padding:5px 8px}
    </div>
   </div>
   <div class="card">
-   <h2>សិស្ស — <span id="stuTitle"></span></h2>
+   <h2>សិស្សសម្រាប់តារាងកិត្តិយស — <span id="stuTitle"></span></h2>
+   <p class="hint" style="margin-top:-6px">បញ្ចូល៖ ឈ្មោះ ភេទ ចំណាត់ថ្នាក់ និងរូបថត (បណ្ណសរសើរមានការបញ្ចូលដាច់ដោយឡែកក្នុងផ្ទាំង «៤. បណ្ណសរសើរ»)</p>
    <div class="row" style="margin-bottom:10px"><b>បញ្ចូលចំណាត់ថ្នាក់សម្រាប់៖</b><select id="st-period" class="in" style="width:220px"></select><span class="hint">ឈ្មោះសិស្សបញ្ចូលតែម្តង ប្រើបានគ្រប់រយៈពេល — ប្តូរតែចំណាត់ថ្នាក់តាមរយៈពេល</span></div>
    <div class="grid">
     <label class="f">ឈ្មោះសិស្ស<input id="a-name"></label>
     <label class="f">ភេទ<select id="a-gender"><option>ប្រុស</option><option>ស្រី</option></select></label>
     <label class="f">ចំណាត់ថ្នាក់ (<span class="periodLbl"></span>)<input id="a-rank" type="number" min="1" placeholder="1, 2, 3 ..."></label>
-    <label class="f">ថ្ងៃខែឆ្នាំកំណើត<input type="date" id="a-dob"></label>
     <label class="f">រូបថត<input type="file" id="a-photo" accept="image/*"></label>
    </div>
    <div class="row" style="margin-top:10px"><button class="btn" id="a-add">+ បន្ថែមសិស្ស</button>
@@ -298,7 +298,7 @@ table.t input,table.t select{padding:5px 8px}
      <button class="btn alt sm" id="bulkAdd" style="margin-top:6px">បន្ថែមទាំងអស់</button></details></div>
    <div class="row" style="margin-top:14px"><button class="btn gold sm" id="renum">រៀបលេខចំណាត់ថ្នាក់ ១ ដល់ចុងក្រោយ</button><span class="hint">លេខចំណាត់ថ្នាក់ដាក់ស្វ័យប្រវត្តិ ១ ដល់ចុងក្រោយ តាមខែ/រយៈពេលនីមួយៗ — ប្រើ ▲▼ ដើម្បីប្តូរលំដាប់ ឬកែលេខផ្ទាល់</span></div>
    <div style="overflow:auto;margin-top:10px">
-    <table class="t"><thead><tr><th>#</th><th>រូប</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ថ្ងៃខែឆ្នាំកំណើត</th><th>ថ្នាក់</th><th>ចំណាត់ថ្នាក់ <span class="periodLbl"></span></th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
+    <table class="t"><thead><tr><th>#</th><th>រូប</th><th>ឈ្មោះ</th><th>ភេទ</th><th>ថ្នាក់</th><th>ចំណាត់ថ្នាក់ <span class="periodLbl"></span></th><th></th></tr></thead><tbody id="stuBody"></tbody></table>
    </div>
    <p class="hint" id="stuEmpty" hidden>មិនទាន់មានសិស្សក្នុងថ្នាក់នេះ។</p>
   </div>
@@ -351,9 +351,19 @@ table.t input,table.t select{padding:5px 8px}
    <label class="f" style="margin-top:10px;max-width:360px">ស៊ុមផ្ទាល់ខ្លួន (រូបភាព A4 ទទឹង)<input type="file" id="ct-frameimg" accept="image/*"></label>
   </div>
   <div class="card">
-   <h2>សិស្ស និងនិទ្ទេស</h2>
+   <h2>សិស្សសម្រាប់បណ្ណសរសើរ — បញ្ចូលឈ្មោះ ភេទ ថ្ងៃខែឆ្នាំកំណើត និងនិទ្ទេស</h2>
+   <div class="grid">
+    <label class="f">ឈ្មោះសិស្ស<input id="cn-name"></label>
+    <label class="f">ភេទ<select id="cn-gender"><option>ប្រុស</option><option>ស្រី</option></select></label>
+    <label class="f">ថ្ងៃខែឆ្នាំកំណើត<input type="date" id="cn-dob"></label>
+    <label class="f">និទ្ទេស<select id="cn-grade"><option value=""></option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+   </div>
+   <div class="row" style="margin:10px 0"><button class="btn" id="cn-add">+ បន្ថែមសិស្ស</button>
+    <details style="flex:1;min-width:260px"><summary class="hint" style="cursor:pointer">បញ្ចូលច្រើននាក់ក្នុងពេលតែមួយ</summary>
+     <textarea id="cn-bulk" class="in" rows="4" placeholder="ឈ្មោះ, ភេទ, ថ្ងៃកំណើត(YYYY-MM-DD), និទ្ទេស&#10;ម៉ៅ សុចិត្រា, ស្រី, 2007-03-13, A"></textarea>
+     <button class="btn alt sm" id="cn-bulkadd" style="margin-top:6px">បន្ថែមទាំងអស់</button></details></div>
    <div class="row" style="margin-bottom:8px"><button class="btn alt sm" id="ct-all">ជ្រើសទាំងអស់</button><button class="btn alt sm" id="ct-graded">ជ្រើសតែអ្នកមាននិទ្ទេស</button><button class="btn alt sm" id="ct-none">ដោះទាំងអស់</button><span class="hint">និទ្ទេសរក្សាទុកតាមមុខវិជ្ជា និងរយៈពេលនីមួយៗ</span></div>
-   <div style="overflow:auto"><table class="t"><thead><tr><th></th><th>ឈ្មោះ</th><th>ភេទ</th><th>ថ្ងៃខែឆ្នាំកំណើត</th><th>និទ្ទេស</th></tr></thead><tbody id="ctBody"></tbody></table></div>
+   <div style="overflow:auto"><table class="t"><thead><tr><th></th><th>ឈ្មោះ</th><th>ភេទ</th><th>ថ្ងៃខែឆ្នាំកំណើត</th><th>និទ្ទេស</th><th></th></tr></thead><tbody id="ctBody"></tbody></table></div>
   </div>
   <div class="card">
    <div class="row" style="margin-bottom:10px"><h2 style="margin:0">មើលជាមុន</h2><span style="margin-left:auto" class="row"><button class="btn gold" id="ct-print">🖨 ព្រីនទាំងអស់ (ឯកសារតែមួយ)</button><button class="btn" id="ct-printeach">💾 PDF ម្នាក់មួយឯកសារ (ឈ្មោះសិស្ស)</button></span></div>
@@ -504,7 +514,7 @@ const Store = (() => {
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const defaults = () => ({
   settings: { dept: 'មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តពោធិ៍សាត់', office: 'ការិយាល័យអប់រំ យុវជន និងកីឡា នៃរដ្ឋបាលស្រុកកណ្តៀង', school: 'វិទ្យាល័យ ហ៊ុន សែន កណ្តៀង', place: 'ខេត្តពោធិ៍សាត់', director: '', logo: '', date: today(), template: 't1', acad: '2026-2027', subjects: ['ភាសាខ្មែរ','គណិតវិទ្យា','រូបវិទ្យា','គីមីវិទ្យា','ជីវវិទ្យា','ប្រវត្តិវិទ្យា','សីល-ពលរដ្ឋ','ផែនដីវិទ្យា','ភូមិវិទ្យា','គេហវិទ្យា','អប់រំកាយ','សិល្បៈ','កសិកម្ម','ភាសាអង់គ្លេស','ភាសាបារាំង','រោងជាង','សេដ្ឋកិច្ច'], certSubject: 'ភាសាខ្មែរ', certFrame: 'f1', certFrameImg: '', certTeacher: '', period: 'm' + (new Date().getMonth() + 1), sections: ['A','B','C','D','E','F'] },
-  classes: [], students: [], currentClass: null,
+  classes: [], students: [], certStudents: [], currentClass: null,
   github: { owner: '', repo: '', branch: 'main', path: 'honor-roll-backup.json', token: '' }
 });
 let S = defaults();
@@ -606,7 +616,6 @@ function renderStudents() {
     <td>${s.photo ? `<img class="thumb" src="${s.photo}" data-act="photo" title="ប្តូររូប">` : `<div class="thumb empty" data-act="photo">+រូប</div>`}</td>
     <td><input class="in" data-f="name" value="${esc(s.name)}"></td>
     <td><select data-f="gender"><option ${s.gender === 'ប្រុស' ? 'selected' : ''}>ប្រុស</option><option ${s.gender === 'ស្រី' ? 'selected' : ''}>ស្រី</option></select></td>
-    <td><input class="in" type="date" data-f="dob" value="${esc(s.dob || '')}" style="min-width:140px"></td>
     <td><select data-f="classId">${S.classes.map(k => `<option value="${k.id}" ${k.id === s.classId ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></td>
     <td><input class="in" style="width:90px" type="number" min="1" data-f="rank" value="${s.ranks && s.ranks[p] ? s.ranks[p] : ''}"></td>
     <td style="white-space:nowrap"><button class="btn alt sm" data-act="up" title="ឡើង">▲</button> <button class="btn alt sm" data-act="down" title="ចុះ">▼</button> <button class="btn red sm" data-act="del">លុប</button></td></tr>`).join('');
@@ -620,11 +629,12 @@ $('#c-add').addEventListener('click', () => {
 $('#c-save').addEventListener('click', () => { const c = curClass(); if (!c) return; c.name = $('#c-name').value.trim() || c.name; c.teacher = $('#c-teacher').value.trim(); save(); renderStudents(); });
 $('#c-del').addEventListener('click', () => {
   const c = curClass(); if (!c) return; if (!confirm(`លុបថ្នាក់ «${c.name}» និងសិស្សទាំងអស់ក្នុងថ្នាក់នេះ?`)) return;
-  S.students = S.students.filter(s => s.classId !== c.id); S.classes = S.classes.filter(x => x.id !== c.id); S.currentClass = S.classes[0]?.id || null; save(); renderStudents();
+  S.students = S.students.filter(s => s.classId !== c.id); S.certStudents = S.certStudents.filter(s => s.classId !== c.id); S.classes = S.classes.filter(x => x.id !== c.id); S.currentClass = S.classes[0]?.id || null; save(); renderStudents();
 });
 $('#c-sample').addEventListener('click', () => {
   const c = { id: uid(), name: 'ទី២-ក', teacher: 'ជ័យ ធិតា' }; S.classes.push(c); S.currentClass = c.id;
   [['សាន់ អាស្មាក់','ប្រុស'],['ខេង សីហាបញ្ញាសិដ្ឋ','ប្រុស'],['ខេងសីហា បញ្ញាសិដ្ឋ','ស្រី'],['ឃៀង យូគីង','ស្រី'],['ជឿន ចាន់ណា','ស្រី'],['សុខ វិសាល','ប្រុស']].forEach((a, i) => S.students.push({ id: uid(), classId: c.id, name: a[0], gender: a[1], photo: '', ranks: { [period()]: i + 1 } }));
+  [['សាន់ អាស្មាក់','ប្រុស','2012-03-13','A'],['ខេង សីហាបញ្ញាសិដ្ឋ','ស្រី','2012-05-02','A']].forEach(a => S.certStudents.push({ id: uid(), classId: c.id, name: a[0], gender: a[1], dob: a[2], grades: { [period() + '|' + S.settings.certSubject]: a[3] } }));
   save(); renderStudents();
 });
 let newPhoto = '';
@@ -634,8 +644,8 @@ $('#a-add').addEventListener('click', () => {
   const name = $('#a-name').value.trim(); if (!name) return alert('សូមបញ្ចូលឈ្មោះសិស្ស');
   const p0 = period(); let r = parseInt($('#a-rank').value, 10);
   if (!(r > 0)) r = Math.max(0, ...S.students.filter(x => x.classId === c.id).map(x => (x.ranks && x.ranks[p0]) || 0)) + 1;
-  S.students.push({ id: uid(), classId: c.id, name, gender: $('#a-gender').value, photo: newPhoto, dob: $('#a-dob').value, ranks: { [p0]: r } });
-  $('#a-name').value = ''; $('#a-dob').value = ''; $('#a-rank').value = ''; $('#a-photo').value = ''; newPhoto = ''; save(); renderStudents(); $('#a-name').focus();
+  S.students.push({ id: uid(), classId: c.id, name, gender: $('#a-gender').value, photo: newPhoto, ranks: { [p0]: r } });
+  $('#a-name').value = ''; $('#a-rank').value = ''; $('#a-photo').value = ''; newPhoto = ''; save(); renderStudents(); $('#a-name').focus();
 });
 $('#bulkAdd').addEventListener('click', () => {
   const c = curClass(); if (!c) return alert('សូមជ្រើស ឬបង្កើតថ្នាក់ជាមុន');
@@ -799,10 +809,10 @@ $('#doPrint').addEventListener('click', () => {
 window.addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
 
 /* ================= data / github ================= */
-const exportObj = () => ({ app: 'honor-roll', version: 1, exportedAt: new Date().toISOString(), settings: S.settings, classes: S.classes, students: S.students, currentClass: S.currentClass });
+const exportObj = () => ({ app: 'honor-roll', version: 1, exportedAt: new Date().toISOString(), settings: S.settings, classes: S.classes, students: S.students, certStudents: S.certStudents, currentClass: S.currentClass });
 function importObj(o) {
   if (!o || o.app !== 'honor-roll') throw new Error('ឯកសារមិនត្រឹមត្រូវ');
-  S.settings = Object.assign(defaults().settings, o.settings); S.classes = o.classes || []; S.students = o.students || []; S.currentClass = o.currentClass || S.classes[0]?.id || null; save();
+  S.settings = Object.assign(defaults().settings, o.settings); S.classes = o.classes || []; S.students = o.students || []; S.certStudents = o.certStudents || []; S.currentClass = o.currentClass || S.classes[0]?.id || null; save();
 }
 function renderData() { const g = S.github; $('#g-owner').value = g.owner; $('#g-repo').value = g.repo; $('#g-branch').value = g.branch; $('#g-path').value = g.path; $('#g-token').value = g.token; }
 ['owner','repo','branch','path','token'].forEach(k => $('#g-' + k).addEventListener('input', e => { S.github[k] = e.target.value.trim(); save(); }));
@@ -883,7 +893,7 @@ function certHtml(stu, cls) {
   </div>`;
 }
 function ctClass() { const v = $('#ct-class').value; return S.classes.find(c => c.id === v) || null; }
-function ctStudents() { const c = ctClass(); return c ? S.students.filter(s => s.classId === c.id) : []; }
+function ctStudents() { const c = ctClass(); return c ? S.certStudents.filter(s => s.classId === c.id) : []; }
 function renderCert() {
   const st = S.settings;
   $('#ct-class').innerHTML = S.classes.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('') || '<option value="">(មិនទាន់មានថ្នាក់)</option>';
@@ -895,7 +905,7 @@ function renderCert() {
   // each mini needs its own frame: rebuild with explicit frame
   $$('#frameGrid .tplcard').forEach(c => { const id = c.dataset.id; const keep = st.certFrame; st.certFrame = id; $('.mini', c).innerHTML = certHtml({ name: 'ឈ្មោះសិស្ស', gender: 'ប្រុស', dob: '2008-03-13' }, null); st.certFrame = keep; scaleInto($('.mini', c), $('.mini', c).clientWidth || 200); });
   const list = ctStudents();
-  $('#ctBody').innerHTML = list.map(s => `<tr data-id="${s.id}"><td><input type="checkbox" data-c="sel" ${ctSel.has(s.id) ? 'checked' : ''}></td><td>${esc(s.name)}</td><td>${esc(s.gender || '')}</td><td><input class="in" type="date" data-c="dob" value="${esc(s.dob || '')}" style="min-width:140px"></td><td><select data-c="grade"><option value=""></option>${GRADES.map(g => `<option ${gradeOf(s) === g ? 'selected' : ''}>${g}</option>`).join('')}</select></td></tr>`).join('') || '<tr><td colspan="5" class="hint">មិនទាន់មានសិស្សក្នុងថ្នាក់នេះ</td></tr>';
+  $('#ctBody').innerHTML = list.map(s => `<tr data-id="${s.id}"><td><input type="checkbox" data-c="sel" ${ctSel.has(s.id) ? 'checked' : ''}></td><td><input class="in" data-c="name" value="${esc(s.name)}" style="min-width:160px"></td><td><select data-c="gender"><option ${s.gender === 'ប្រុស' ? 'selected' : ''}>ប្រុស</option><option ${s.gender === 'ស្រី' ? 'selected' : ''}>ស្រី</option></select></td><td><input class="in" type="date" data-c="dob" value="${esc(s.dob || '')}" style="min-width:140px"></td><td><select data-c="grade"><option value=""></option>${GRADES.map(g => `<option ${gradeOf(s) === g ? 'selected' : ''}>${g}</option>`).join('')}</select></td><td><button class="btn red sm" data-c="del">លុប</button></td></tr>`).join('') || '<tr><td colspan="6" class="hint">មិនទាន់មានសិស្សក្នុងថ្នាក់នេះ — បញ្ចូលខាងលើ</td></tr>';
   drawCertPreview();
 }
 function drawCertPreview() {
@@ -911,9 +921,15 @@ $('#ct-teacher').addEventListener('input', e => { S.settings.subjectTeachers = S
 $('#ct-date').addEventListener('input', e => { if (!e.target.value) return; S.settings.date = e.target.value; save(); drawCertPreview(); });
 $('#frameGrid').addEventListener('click', e => { const c = e.target.closest('.tplcard'); if (!c) return; S.settings.certFrame = c.dataset.id; save(); renderCert(); });
 $('#ct-frameimg').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; S.settings.certFrameImg = await resizeImage(f, 1600); S.settings.certFrame = 'f5'; e.target.value = ''; save(); renderCert(); });
+$('#ctBody').addEventListener('click', e => { if (e.target.dataset.c !== 'del') return; const tr = e.target.closest('tr'); const s = S.certStudents.find(x => x.id === tr.dataset.id); if (s && confirm(`លុប «${s.name}»?`)) { S.certStudents = S.certStudents.filter(x => x !== s); ctSel.delete(s.id); save(); renderCert(); } });
+function addCertStudent(name, gender, dob, grade) { const c = ctClass(); if (!c || !name) return false; const s = { id: uid(), classId: c.id, name, gender: gender === 'ស្រី' ? 'ស្រី' : 'ប្រុស', dob: dob || '', grades: {} }; if (grade && GRADES.includes(grade)) { s.grades[gKey()] = grade; ctSel.add(s.id); } S.certStudents.push(s); return true; }
+$('#cn-add').addEventListener('click', () => { if (!ctClass()) return alert('សូមជ្រើស ឬបង្កើតថ្នាក់ជាមុន'); const n = $('#cn-name').value.trim(); if (!n) return alert('សូមបញ្ចូលឈ្មោះសិស្ស'); addCertStudent(n, $('#cn-gender').value, $('#cn-dob').value, $('#cn-grade').value); $('#cn-name').value = ''; $('#cn-dob').value = ''; save(); renderCert(); $('#cn-name').focus(); });
+$('#cn-bulkadd').addEventListener('click', () => { if (!ctClass()) return alert('សូមជ្រើស ឬបង្កើតថ្នាក់ជាមុន'); $('#cn-bulk').value.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => { const [n, g, d, gr] = l.split(/[,\t;]/).map(x => x.trim()); addCertStudent(n, g, d, (gr || '').toUpperCase()); }); $('#cn-bulk').value = ''; save(); renderCert(); });
 $('#ctBody').addEventListener('change', e => {
-  const tr = e.target.closest('tr'), k = e.target.dataset.c; if (!tr || !k) return; const s = S.students.find(x => x.id === tr.dataset.id);
-  if (k === 'sel') { e.target.checked ? ctSel.add(s.id) : ctSel.delete(s.id); }
+  const tr = e.target.closest('tr'), k = e.target.dataset.c; if (!tr || !k) return; const s = S.certStudents.find(x => x.id === tr.dataset.id); if (!s) return;
+  if (k === 'name') s.name = e.target.value;
+  else if (k === 'gender') s.gender = e.target.value;
+  else if (k === 'sel') { e.target.checked ? ctSel.add(s.id) : ctSel.delete(s.id); }
   else if (k === 'dob') s.dob = e.target.value;
   else if (k === 'grade') { s.grades = s.grades || {}; if (e.target.value) { s.grades[gKey()] = e.target.value; ctSel.add(s.id); $('[data-c=sel]', tr).checked = true; } else delete s.grades[gKey()]; }
   save(); drawCertPreview();
@@ -1027,8 +1043,9 @@ $('#uBody').addEventListener('click', e => { if (e.target.dataset.u !== 'del') r
 (async () => {
   await Store.open();
   const st = await Store.get('state');
-  if (st) { const d = defaults(); S = Object.assign({}, d, st); S.settings = Object.assign({}, d.settings, st.settings || {}); S.github = Object.assign({}, d.github, st.github || {}); if (!Array.isArray(S.settings.sections)) S.settings.sections = d.settings.sections; S.classes = S.classes || []; S.students = S.students || []; }
+  if (st) { const d = defaults(); S = Object.assign({}, d, st); S.settings = Object.assign({}, d.settings, st.settings || {}); S.github = Object.assign({}, d.github, st.github || {}); if (!Array.isArray(S.settings.sections)) S.settings.sections = d.settings.sections; S.classes = S.classes || []; S.students = S.students || []; S.certStudents = S.certStudents || []; }
   S.students.forEach(s => { if (!s.ranks) return; for (const k of Object.keys(s.ranks)) { if (k.includes('|')) continue; const m = k.match(/^(\d{4})-(.+)$/); if (!m) continue; let y = +m[1]; const p = m[2]; if (/^m\d+$/.test(p) ? +p.slice(1) <= 8 : /^(e2|s2|y)$/.test(p)) y--; const nk = `${y}-${y + 1}|${p}`; if (!(nk in s.ranks)) s.ranks[nk] = s.ranks[k]; delete s.ranks[k]; } });
+  if (!S.certMigrated) { S.students.forEach(s => { if (s.dob || (s.grades && Object.keys(s.grades).length)) S.certStudents.push({ id: uid(), classId: s.classId, name: s.name, gender: s.gender, dob: s.dob || '', grades: s.grades || {} }); }); S.certMigrated = true; }
   if (!S.currentClass && S.classes.length) S.currentClass = S.classes[0].id;
   window.__S = () => S; window.__KhCal = KhCal;
   renderSettings();
