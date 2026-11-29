@@ -360,6 +360,10 @@ table.t input,table.t select{padding:5px 8px}
    <p class="hint" style="margin-top:8px">បង្កើតថ្នាក់ និងគ្រូបន្ទុក នៅផ្ទាំង «១. ការកំណត់»។</p>
   </div>
   <div class="card">
+   <h2>ជ្រើសប្រភេទសិស្សដែលត្រូវបញ្ចូល</h2>
+   <div class="seg" id="stuKind"><button data-v="honor">ក. សិស្សធ្វើតារាងកិត្តិយស</button><button data-v="cert">ខ. សិស្សធ្វើបណ្ណសរសើរ</button></div>
+  </div>
+  <div class="card" id="cardHonor">
    <h2>សិស្សព្រីនតារាងកិត្តិយស — <span id="stuTitle"></span></h2>
    <p class="hint" style="margin-top:-6px">បញ្ចូល៖ ឈ្មោះ ភេទ ចំណាត់ថ្នាក់ និងរូបថត</p>
    <div class="row" style="margin-bottom:10px"><b>បញ្ចូលចំណាត់ថ្នាក់សម្រាប់៖</b><select id="st-period" class="in" style="width:220px"></select><span class="hint">ឈ្មោះសិស្សបញ្ចូលតែម្តង ប្រើបានគ្រប់រយៈពេល — ប្តូរតែចំណាត់ថ្នាក់តាមរយៈពេល</span></div>
@@ -379,7 +383,7 @@ table.t input,table.t select{padding:5px 8px}
    </div>
    <p class="hint" id="stuEmpty" hidden>មិនទាន់មានសិស្សក្នុងថ្នាក់នេះ។</p>
   </div>
-  <div class="card">
+  <div class="card" id="cardCert" hidden>
    <h2>សិស្សព្រីនបណ្ណសរសើរ — <span id="csTitle"></span></h2>
    <p class="hint" style="margin-top:-6px">បញ្ចូល៖ ឈ្មោះ ភេទ ថ្ងៃខែឆ្នាំកំណើត និងនិទ្ទេស (និទ្ទេសរក្សាទុកតាមមុខវិជ្ជា និងរយៈពេលដែលបានជ្រើសខាងក្រោម)</p>
    <div class="grid" style="margin-bottom:12px">
@@ -1026,6 +1030,13 @@ $('#hdUpFile').addEventListener('change', async e => {
   else if (hdTab === 'photo') { S.settings.hd.photoImg = img; S.settings.hd.photoFrame = 'phu'; }
   e.target.value = ''; save(); drawPrint();
 });
+function drawStuKind() {
+  let k = 'honor'; try { k = localStorage.getItem('stuKind') || 'honor'; } catch (e) {}
+  $('#cardHonor').hidden = k !== 'honor'; $('#cardCert').hidden = k !== 'cert';
+  $$('#stuKind button').forEach(b => b.classList.toggle('on', b.dataset.v === k));
+}
+$('#stuKind').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; try { localStorage.setItem('stuKind', b.dataset.v); } catch (x) {} drawStuKind(); });
+drawStuKind();
 $('#pv').addEventListener('click', e => {
   const t = e.target.closest('[data-sid]'); if (!t) return; const st = S.students.find(x => x.id === t.dataset.sid); if (!st) return;
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
